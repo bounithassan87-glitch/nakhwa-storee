@@ -15,8 +15,9 @@
 // response — none of it may ever surface to a customer who is buying something.
 import { log } from "../../_lib/http";
 
-/** Public identifier, the same one embedded in the browser pixel. */
-export const META_PIXEL_ID = "2808695152828717";
+/** The store pixel when no other is configured (see _lib/trackingConfig.ts). */
+export { DEFAULT_META_PIXEL_ID as META_PIXEL_ID } from "../../_lib/trackingConfig";
+import { DEFAULT_META_PIXEL_ID } from "../../_lib/trackingConfig";
 
 const GRAPH_VERSION = "v21.0";
 
@@ -151,6 +152,8 @@ export async function sendCapiEvent(
   event: CapiEvent,
   reqId?: string,
   testEventCode?: string,
+  /** Which pixel (dataset) to send to. Must match the pixel the browser fired. */
+  pixelId: string = DEFAULT_META_PIXEL_ID,
 ): Promise<CapiResult> {
   if (!accessToken) return { ok: false, skipped: "not_configured" };
 
@@ -174,7 +177,7 @@ export async function sendCapiEvent(
     if (testEventCode) payload.test_event_code = testEventCode;
 
     const body = JSON.stringify(payload);
-    const url = `https://graph.facebook.com/${GRAPH_VERSION}/${META_PIXEL_ID}/events`;
+    const url = `https://graph.facebook.com/${GRAPH_VERSION}/${encodeURIComponent(pixelId)}/events`;
 
     let last: CapiResult = { ok: false, detail: "no_attempt" };
     for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {

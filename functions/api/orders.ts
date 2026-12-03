@@ -14,6 +14,7 @@ import { getPrisma } from "../_lib/db";
 import { json, log } from "../_lib/http";
 import { sendPush, DASHBOARD_ORDERS_URL, PUSH_ICON_URL } from "./_lib/fcm";
 import { sendCapiEvent, clientSignals } from "./_lib/capi";
+import { loadTrackingConfig, recordPixelStat, resolvePixels } from "../_lib/trackingConfig";
 import { createRateLimiter } from "./_lib/ratelimit";
 import { syncOrderToSpaceSeller } from "./admin/_lib/spacesellerSync";
 import { isValidSessionId } from "../../shared/analytics-events.js";
@@ -566,6 +567,10 @@ async function reportLead(
 ): Promise<void> {
   try {
     const meta = o.meta ?? {};
+    // Same pixel the page fired in the browser, resolved from the same config.
+    const config = await loadTrackingConfig(prisma);
+    const pixelId = resolvePixels(config, o.productSlug).meta;
+    if (!pixelId) return; // Meta switched off in Settings → Pixel
     const result = await sendCapiEvent(
       ctx.metaToken,
       {
@@ -591,8 +596,10 @@ async function reportLead(
         },
       },
       reqId,
-      ctx.metaTestCode,
+      config.meta.testEventCode || ctx.metaTestCode,
+      pixelId,
     );
+    if (!result.skipped) await recordPixelStat(prisma, "meta", pixelId, "Lead", result.ok);
 
     // Same reason the push result is recorded: this runs after the customer has
     // their confirmation, so its outcome reaches nothing but a log line, and a
@@ -637,6 +644,10 @@ async function reportPurchase(
 ): Promise<void> {
   try {
     const meta = o.meta ?? {};
+    // Same pixel the page fired in the browser, resolved from the same config.
+    const config = await loadTrackingConfig(prisma);
+    const pixelId = resolvePixels(config, o.productSlug).meta;
+    if (!pixelId) return; // Meta switched off in Settings → Pixel
     const result = await sendCapiEvent(
       ctx.metaToken,
       {
@@ -666,8 +677,10 @@ async function reportPurchase(
         },
       },
       reqId,
-      ctx.metaTestCode,
+      config.meta.testEventCode || ctx.metaTestCode,
+      pixelId,
     );
+    if (!result.skipped) await recordPixelStat(prisma, "meta", pixelId, "Purchase", result.ok);
 
     await recordSetting(prisma, CAPI_PURCHASE_RESULT_KEY, {
       at: new Date().toISOString(),

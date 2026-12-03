@@ -7,7 +7,7 @@ import { BrandMark } from "./BrandMark";
 /** Visual grouping of the navigation. Any route not listed lands in the last group. */
 const GROUPS: { title: string; paths: string[] }[] = [
   { title: "المتجر", paths: ["/dashboard", "/orders", "/shipping", "/customers", "/products"] },
-  { title: "النمو", paths: ["/analytics", "/marketing", "/ai-ads"] },
+  { title: "النمو", paths: ["/analytics", "/marketing", "/pixel", "/ai-ads"] },
   { title: "الحساب", paths: [] },
 ];
 

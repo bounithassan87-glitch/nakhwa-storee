@@ -10,6 +10,7 @@ import { getPrisma } from "../../../_lib/db";
 import { json, log } from "../../../_lib/http";
 import { roleCan } from "../_lib/permissions";
 import { computeMetrics, type CampaignMetrics } from "../_lib/campaignMetrics";
+import { isLostStatus } from "../_lib/orderWorkflow";
 
 const STATUSES = ["DRAFT", "SCHEDULED", "ACTIVE", "PAUSED", "COMPLETED", "CANCELLED"] as const;
 const PLATFORMS = ["FACEBOOK", "INSTAGRAM", "TIKTOK", "GOOGLE", "SNAPCHAT", "MANUAL"] as const;
@@ -140,7 +141,7 @@ const list: AppFunction = async ({ request, env, data }) => {
     const totalClicks = sumRaw((r) => r.clicks);
     const totalImpr = sumRaw((r) => r.impressions);
     const totalConv = sumRaw((r) => r.conversions);
-    const uniqueCustomers = new Set(orderRows.filter((r) => r.status !== "CANCELLED").map((r) => r.customerId)).size;
+    const uniqueCustomers = new Set(orderRows.filter((r) => !isLostStatus(r.status)).map((r) => r.customerId)).size;
     const div = (a: number, b: number) => (b > 0 ? a / b : 0);
     const summary = {
       totalCampaigns: rows.length,
@@ -181,7 +182,7 @@ const list: AppFunction = async ({ request, env, data }) => {
       buckets.set(k, { date: k, revenue: 0, spend: 0 });
     }
     for (const r of orderRows) {
-      if (r.status === "CANCELLED") continue;
+      if (isLostStatus(r.status)) continue;
       const b = buckets.get(dayKey(r.createdAt));
       if (b) b.revenue += r.totalPrice;
     }

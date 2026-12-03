@@ -19,19 +19,101 @@
 (function () {
   'use strict';
 
+  /* ── Which pixels this page reports to ────────────────────────────────────
+     Settings → Pixel in the admin decides. The server prepends that config to
+     this file as window.__NK_TRACKING when it serves /nk-track.js. Without it
+     (file opened directly, or the config could not be read) the store pixel
+     below is used, exactly as before the setting existed.
+
+     A product can have its own pixels; the page is matched by its first path
+     segment — the same slug the server uses for the Conversions API copy, so
+     both copies of an event land on the same pixel and still deduplicate. */
+  var DEFAULT_META_PIXEL = '2808695152828717';
+  var PIXELS = (function () {
+    try {
+      var cfg = window.__NK_TRACKING;
+      if (!cfg || typeof cfg !== 'object') return { meta: DEFAULT_META_PIXEL, tiktok: null };
+      var own = (cfg.pages && cfg.pages[landingPage()]) || {};
+      return {
+        meta: cfg.metaEnabled === false ? null : own.meta || cfg.meta || null,
+        tiktok: cfg.tiktokEnabled ? own.tiktok || cfg.tiktok || null : null,
+      };
+    } catch (_) {
+      return { meta: DEFAULT_META_PIXEL, tiktok: null };
+    }
+  })();
+
   // Meta Pixel bootstrap. It lives here rather than inline in the page so the
   // document carries no executable inline script at all — which is what allows
   // 'unsafe-inline' to be removed from script-src. Same code, same order: init
   // first, then the PageView fired at the bottom of this file.
-  (function (f, b, e, v, n, t, s) {
-    if (f.fbq) return;
-    n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
-    if (!f._fbq) f._fbq = n;
-    n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
-    t = b.createElement(e); t.async = !0; t.src = v;
-    s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
-  })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-  try { window.fbq('init', '2808695152828717'); } catch (_) { /* blocked */ }
+  if (PIXELS.meta) {
+    (function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n;
+      n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    try { window.fbq('init', PIXELS.meta); } catch (_) { /* blocked */ }
+  }
+
+  // TikTok Pixel bootstrap (browser only), when one is configured. TikTok's own
+  // loader, unchanged apart from formatting; PageView is sent with ttq.page().
+  if (PIXELS.tiktok) {
+    try {
+      (function (w, d, t) {
+        w.TiktokAnalyticsObject = t;
+        var ttq = (w[t] = w[t] || []);
+        ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
+        ttq.setAndDefer = function (o, m) {
+          o[m] = function () { o.push([m].concat(Array.prototype.slice.call(arguments, 0))); };
+        };
+        for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+        ttq.instance = function (id) {
+          for (var e = ttq._i[id] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+          return e;
+        };
+        ttq.load = function (id, opts) {
+          var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+          ttq._i = ttq._i || {}; ttq._i[id] = []; ttq._i[id]._u = r;
+          ttq._t = ttq._t || {}; ttq._t[id] = +new Date();
+          ttq._o = ttq._o || {}; ttq._o[id] = opts || {};
+          var el = d.createElement('script');
+          el.type = 'text/javascript'; el.async = !0; el.src = r + '?sdkid=' + id + '&lib=' + t;
+          var first = d.getElementsByTagName('script')[0];
+          first.parentNode.insertBefore(el, first);
+        };
+        ttq.load(PIXELS.tiktok);
+        ttq.page();
+      })(window, document, 'ttq');
+    } catch (_) { /* blocked */ }
+  }
+
+  /** Meta event name → TikTok standard event. PageView is ttq.page(), above. */
+  var TIKTOK_EVENTS = {
+    ViewContent: 'ViewContent',
+    InitiateCheckout: 'InitiateCheckout',
+    Lead: 'SubmitForm',
+    Purchase: 'CompletePayment',
+  };
+
+  function tiktok(name, params, eventId) {
+    try {
+      var ttName = TIKTOK_EVENTS[name];
+      if (!PIXELS.tiktok || !ttName || !window.ttq || typeof window.ttq.track !== 'function') return;
+      var p = params || {};
+      var out = {};
+      if (typeof p.value === 'number') { out.value = p.value; out.currency = p.currency || 'MAD'; }
+      if (p.content_name) out.content_name = p.content_name;
+      if (Array.isArray(p.content_ids) && p.content_ids.length) {
+        out.content_id = String(p.content_ids[0]);
+        out.content_type = 'product';
+      }
+      window.ttq.track(ttName, out, eventId ? { event_id: eventId } : undefined);
+    } catch (_) { /* analytics never interrupts the page */ }
+  }
 
   var API_BASE = (function () {
     try {
@@ -144,16 +226,19 @@
     };
   }
 
-  /** Fire the browser pixel only. Safe when fbq is missing or blocked. */
+  /** Fire the browser pixels only. Safe when fbq / ttq are missing or blocked. */
   function pixel(name, params, eventId) {
+    tiktok(name, params, eventId);
     try {
-      if (typeof window.fbq !== 'function') return;
+      if (!PIXELS.meta || typeof window.fbq !== 'function') return;
       window.fbq('track', name, params || {}, eventId ? { eventID: eventId } : undefined);
     } catch (_) { /* analytics never interrupts the page */ }
   }
 
   /** Fire the server copy. Fire-and-forget; failures are the server's to log. */
   function server(name, params, eventId) {
+    // No Meta pixel for this page → no server copy either.
+    if (!PIXELS.meta) return;
     try {
       var u = userData();
       var body = {
@@ -163,6 +248,8 @@
         fbp: u.fbp,
         fbc: u.fbc,
         externalId: u.externalId,
+        // Lets the server pick the same pixel this page fired in the browser.
+        page: landingPage() !== 'home' ? landingPage() : undefined,
       };
       if (params && typeof params.value === 'number') {
         body.value = params.value;

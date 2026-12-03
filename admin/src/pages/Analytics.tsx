@@ -42,6 +42,11 @@ const STATUS_COLOR: Record<OrderStatus, string> = {
   RETURNED: "var(--color-danger)",
   CANCELLED: "var(--color-danger)",
   REJECTED: "var(--color-sidebar)",
+  NO_ANSWER: "#f59e0b",
+  CALL_BACK: "#fbbf24",
+  POSTPONED: "#d97706",
+  WRONG_NUMBER: "#ef4444",
+  DUPLICATE: "var(--color-faint)",
 };
 const STATUSES = Object.keys(STATUS_COLOR) as OrderStatus[];
 

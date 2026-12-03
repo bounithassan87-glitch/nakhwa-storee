@@ -1,5 +1,6 @@
 // Shared product-analytics helpers. Lives under _lib so Pages does not route it.
 // All stats are DERIVED from order items — nothing is stored.
+import { isLostStatus } from "./orderWorkflow";
 
 export interface ProductStats {
   ordersCount: number;
@@ -38,7 +39,7 @@ export function statsFromItems(items: StatItem[]): ProductStats {
 
   for (const it of items) {
     orderIds.add(it.order.id);
-    const cancelled = it.order.status === "CANCELLED";
+    const cancelled = isLostStatus(it.order.status);
     if (cancelled) {
       cancelledOrderIds.add(it.order.id);
       continue;

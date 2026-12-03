@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/Badge";
 import { DataCardList } from "@/components/ui/DataCardList";
 import { formatMoney, formatDate } from "@/lib/format";
 import { STATUS_META } from "../status";
+import { StageHint } from "./StageHint";
 import { sourceLabel } from "../source";
 import { OrderActions } from "./OrderActions";
 import type { Order } from "../types";
@@ -31,7 +32,10 @@ export function OrdersCardList({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-bold text-ink">{o.orderNumber}</span>
-              <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+              <div className="flex flex-col items-end">
+                <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                <StageHint order={o} />
+              </div>
             </div>
             <p className="mt-1 truncate text-sm font-medium text-ink">{o.customer.fullName}</p>
             <p className="truncate text-xs text-muted" dir="ltr">

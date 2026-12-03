@@ -16,14 +16,20 @@ import { OrdersToolbar } from "@/features/orders/components/OrdersToolbar";
 import { OrdersTable } from "@/features/orders/components/OrdersTable";
 import { OrdersCardList } from "@/features/orders/components/OrdersCardList";
 import { OrderDrawer } from "@/features/orders/components/OrderDrawer";
-import { STATUS_META } from "@/features/orders/status";
+import { STAGE_TABS, STATUS_META } from "@/features/orders/status";
+import { StageTabs } from "@/features/orders/components/StageTabs";
+import type { StatusChangeOptions } from "@/features/orders/api";
 import type { Order, OrderStatus, SortField, SortOrder } from "@/features/orders/types";
 
 const PAGE_SIZE = 10;
 
 export default function Orders() {
   const [q, setQ] = useState("");
-  const [status, setStatus] = useState("");
+  // Stage tab → the statuses it groups, sent as a comma-separated filter.
+  const [stage, setStage] = useState("all");
+  const [dueOnly, setDueOnly] = useState(false);
+  const status = (STAGE_TABS.find((t) => t.key === stage)?.statuses ?? []).join(",");
+  const [historyRevision, setHistoryRevision] = useState(0);
   const [city, setCity] = useState("");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -52,13 +58,14 @@ export default function Orders() {
   // Reset to page 1 whenever a filter/sort changes.
   useEffect(() => {
     setPage(1);
-  }, [dq, status, dCity, dateFrom, dateTo, sort, order]);
+  }, [dq, status, dueOnly, dCity, dateFrom, dateTo, sort, order]);
 
-  const { orders, total, totalPages, loading, refreshing, error, refetch, changeStatus } = useOrders({
+  const { orders, total, totalPages, statusCounts, dueFollowUps, loading, refreshing, error, refetch, changeStatus } = useOrders({
     page,
     pageSize: PAGE_SIZE,
     q: dq,
-    status,
+    status: dueOnly ? "CALL_BACK,POSTPONED" : status,
+    due: dueOnly ? "1" : "",
     city: dCity,
     dateFrom,
     dateTo,
@@ -108,13 +115,23 @@ export default function Orders() {
     }
   }
 
-  async function onChangeStatus(id: string, s: OrderStatus) {
+  async function onChangeStatus(id: string, s: OrderStatus, opts?: StatusChangeOptions) {
     const prevSelected = selected;
     setStatusBusy(true);
     setSelected((sel) => (sel && sel.id === id ? { ...sel, status: s } : sel));
     try {
-      await changeStatus(id, s); // optimistic in the list + revert on error
-      setToast("تم تحديث الحالة إلى " + STATUS_META[s].label);
+      const fresh = await changeStatus(id, s, opts); // optimistic in the list + revert on error
+      if (fresh) {
+        setSelected((sel) =>
+          sel && sel.id === id
+            ? { ...sel, status: fresh.status, followUpAt: fresh.followUpAt ?? null, callAttempts: fresh.callAttempts ?? sel.callAttempts }
+            : sel,
+        );
+      }
+      setHistoryRevision((r) => r + 1);
+      // Counts on the tabs move with every change.
+      void refetch({ silent: true });
+      setToast("تسجلات المرحلة: " + STATUS_META[s].label);
     } catch {
       setSelected(prevSelected);
       setToast("تعذّر تحديث الحالة");
@@ -200,11 +217,18 @@ export default function Orders() {
     <>
       <PageHeader title="الطلبات" subtitle={total ? `${total} طلب` : "إدارة طلبات الزبناء"} />
 
+      <StageTabs
+        active={stage}
+        onChange={setStage}
+        counts={statusCounts}
+        dueFollowUps={dueFollowUps}
+        dueOnly={dueOnly}
+        onDueOnly={setDueOnly}
+      />
+
       <OrdersToolbar
         q={q}
         setQ={setQ}
-        status={status}
-        setStatus={setStatus}
         city={city}
         setCity={setCity}
         dateFrom={dateFrom}
@@ -257,6 +281,7 @@ export default function Orders() {
         onRetrySpaceSeller={onRetrySpaceSeller}
         spacesellerBusy={spacesellerBusy}
         canRetrySpaceSeller={canRetrySpaceSeller}
+        historyRevision={historyRevision}
       />
 
       {toast && (

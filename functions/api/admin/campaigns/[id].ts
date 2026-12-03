@@ -11,6 +11,7 @@ import { getPrisma, prismaCode } from "../../../_lib/db";
 import { json, log } from "../../../_lib/http";
 import { roleCan } from "../_lib/permissions";
 import { computeMetrics } from "../_lib/campaignMetrics";
+import { isLostStatus } from "../_lib/orderWorkflow";
 
 const STATUSES = ["DRAFT", "SCHEDULED", "ACTIVE", "PAUSED", "COMPLETED", "CANCELLED"] as const;
 const PLATFORMS = ["FACEBOOK", "INSTAGRAM", "TIKTOK", "GOOGLE", "SNAPCHAT", "MANUAL"] as const;
@@ -66,7 +67,7 @@ async function loadDetail(prisma: ReturnType<typeof getPrisma>, id: string) {
   // Distinct customers among attributed (non-cancelled) orders.
   const custMap = new Map<string, { name: string; phone: string; city: string; orders: number; revenue: number }>();
   for (const o of orders) {
-    if (o.status === "CANCELLED") continue;
+    if (isLostStatus(o.status)) continue;
     const e = custMap.get(o.customerId) ?? { name: o.customer.fullName, phone: o.customer.phone, city: o.customer.city, orders: 0, revenue: 0 };
     e.orders += 1;
     e.revenue += o.totalPrice;

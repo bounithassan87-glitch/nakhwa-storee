@@ -17,6 +17,7 @@ const ProductDetail = lazy(() => import("@/pages/ProductDetail"));
 const Analytics = lazy(() => import("@/pages/Analytics"));
 const Marketing = lazy(() => import("@/pages/Marketing"));
 const Settings = lazy(() => import("@/pages/Settings"));
+const Pixel = lazy(() => import("@/pages/Pixel"));
 const Profile = lazy(() => import("@/pages/Profile"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
@@ -53,6 +54,7 @@ export function App() {
                 <Route path="/products/:id" element={<ProductDetail />} />
                 <Route path="/analytics" element={<Analytics />} />
                 <Route path="/marketing" element={<Marketing />} />
+                <Route path="/pixel" element={<Pixel />} />
                 <Route path="/settings" element={<Settings />} />
                 <Route path="/profile" element={<Profile />} />
               </Route>

@@ -64,8 +64,8 @@ export function OrderTimeline({ createdAt, events }: { createdAt: string; events
       {events.map((e, i) => (
         <Node
           key={e.id}
-          color={DOT[STATUS_META[e.status].tone] ?? "bg-brand"}
-          title={STATUS_META[e.status].label}
+          color={e.isNote ? "bg-muted" : (DOT[STATUS_META[e.status].tone] ?? "bg-brand")}
+          title={e.isNote ? "ملاحظة" : STATUS_META[e.status].label}
           time={formatDate(e.createdAt)}
           note={e.note}
           actor={e.actor}

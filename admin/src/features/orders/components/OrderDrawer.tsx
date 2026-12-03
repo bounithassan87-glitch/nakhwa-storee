@@ -3,7 +3,10 @@ import { Drawer } from "@/components/ui/Drawer";
 import { Badge } from "@/components/ui/Badge";
 import { Select } from "@/components/ui/Select";
 import { OrderActions } from "./OrderActions";
-import { STATUS_META, nextStatuses } from "../status";
+import { AWAITING_CONFIRMATION, STATUS_META, nextStatuses } from "../status";
+import { ConfirmationPanel } from "./ConfirmationPanel";
+import { OrderHistory } from "./OrderHistory";
+import type { StatusChangeOptions } from "../api";
 import { formatMoney, formatDate } from "@/lib/format";
 import type { Order, OrderStatus } from "../types";
 // Shared with the server so the badge cannot disagree with the API shape.
@@ -48,12 +51,15 @@ export function OrderDrawer({
   canRetrySpaceSeller,
   whatsappBusy,
   canResendWhatsApp,
+  historyRevision = 0,
 }: {
   order: Order | null;
   open: boolean;
   onClose: () => void;
-  onChangeStatus: (id: string, status: OrderStatus) => void;
+  onChangeStatus: (id: string, status: OrderStatus, opts?: StatusChangeOptions) => Promise<void> | void;
   statusBusy: boolean;
+  /** Bumped after each change so the history reloads. */
+  historyRevision?: number;
   /** Explicit resend. Absent when the signed-in admin may not send messages. */
   onResendWhatsApp?: (id: string) => void;
   onRetrySpaceSeller?: (id: string, action: "retry" | "refresh") => void;
@@ -70,6 +76,16 @@ export function OrderDrawer({
             <Badge tone={STATUS_META[order.status].tone}>{STATUS_META[order.status].label}</Badge>
             <span className="text-lg font-black text-brand-dark">{formatMoney(order.totalPrice)}</span>
           </div>
+
+          {/* Call-centre outcomes, first thing on screen while the order is
+              still being confirmed — that is the job at this stage. */}
+          {AWAITING_CONFIRMATION.includes(order.status) && (
+            <ConfirmationPanel
+              order={order}
+              busy={statusBusy}
+              onChange={(status, opts) => onChangeStatus(order.id, status, opts)}
+            />
+          )}
 
           <section>
             <h3 className="mb-1 text-xs font-bold text-faint">الزبون</h3>
@@ -117,7 +133,7 @@ export function OrderDrawer({
 
           {/* Confirmation WhatsApp. Only meaningful once the order has left
               PENDING — before that no message has been attempted. */}
-          {order.status !== "PENDING" && (
+          {!AWAITING_CONFIRMATION.includes(order.status) && (
             <section>
               <h3 className="mb-2 text-xs font-bold text-faint">واتساب التأكيد</h3>
               <div className="flex items-center justify-between gap-3">
@@ -193,8 +209,9 @@ export function OrderDrawer({
             )}
           </section>
 
+          {!AWAITING_CONFIRMATION.includes(order.status) && (
           <section>
-            <h3 className="mb-2 text-xs font-bold text-faint">تغيير الحالة</h3>
+            <h3 className="mb-2 text-xs font-bold text-faint">المرحلة الموالية</h3>
             <Select
               value={order.status}
               disabled={statusBusy || nextStatuses(order.status).length === 0}
@@ -208,6 +225,9 @@ export function OrderDrawer({
               ))}
             </Select>
           </section>
+          )}
+
+          <OrderHistory orderId={order.id} createdAt={order.createdAt} revision={historyRevision} />
         </div>
       )}
     </Drawer>

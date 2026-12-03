@@ -15,7 +15,7 @@ import { resolveDatabaseUrl } from "../../../_lib/env";
 import { getPrisma } from "../../../_lib/db";
 import { json, log } from "../../../_lib/http";
 import { statsFromOrders, computeTag, type CustomerTag } from "../_lib/customers";
-import { ORDER_STATUSES } from "../_lib/orderWorkflow";
+import { isLostStatus, ORDER_STATUSES } from "../_lib/orderWorkflow";
 import { funnelByLandingPage } from "../_lib/funnel";
 import {
   STORE_TIMEZONE,
@@ -77,7 +77,8 @@ const analytics: AppFunction = async ({ request, env, data }) => {
       prisma.customer.count(),
     ]);
 
-    const notCancelled = (s: string) => s !== "CANCELLED";
+    // Lost orders (cancelled, wrong number, duplicate) are never revenue.
+    const notCancelled = (s: string) => !isLostStatus(s);
     const todayStart = startOfUTCDay(new Date()).getTime();
     const sumIf = (pred: (o: (typeof allOrders)[number]) => boolean) =>
       allOrders.reduce((acc, o) => (pred(o) ? acc + o.totalPrice : acc), 0);

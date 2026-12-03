@@ -46,6 +46,9 @@ function greeting(): string {
 /** Order pipeline, in the order an order moves through it. */
 const PIPELINE: { status: OrderStatus; bar: string }[] = [
   { status: "PENDING", bar: "bg-warning" },
+  { status: "NO_ANSWER", bar: "bg-warning/70" },
+  { status: "CALL_BACK", bar: "bg-gold/80" },
+  { status: "POSTPONED", bar: "bg-gold/60" },
   { status: "CONFIRMED", bar: "bg-brand-light" },
   { status: "PREPARING", bar: "bg-gold" },
   { status: "READY_TO_SHIP", bar: "bg-gold" },
@@ -55,6 +58,8 @@ const PIPELINE: { status: OrderStatus; bar: string }[] = [
   { status: "RETURNED", bar: "bg-danger" },
   { status: "CANCELLED", bar: "bg-danger/70" },
   { status: "REJECTED", bar: "bg-danger/50" },
+  { status: "WRONG_NUMBER", bar: "bg-danger/40" },
+  { status: "DUPLICATE", bar: "bg-faint" },
 ];
 
 function Panel({
@@ -120,7 +125,10 @@ export default function DashboardHome() {
   const { data, loading, error, refetch } = useAnalytics("last30", "", "");
   const recent = useRecentOrders();
 
-  const pending = data?.orders.byStatus.PENDING ?? 0;
+  // New orders plus the ones the call centre is still working on.
+  const pending = data
+    ? (["PENDING", "NO_ANSWER", "CALL_BACK", "POSTPONED"] as const).reduce((a, k) => a + (data.orders.byStatus[k] ?? 0), 0)
+    : 0;
   const pipelineTotal = data ? Object.values(data.orders.byStatus).reduce((a, b) => a + b, 0) : 0;
   const name = user?.name?.trim().split(/\s+/)[0];
 

@@ -18,6 +18,7 @@ import { json, log } from "../_lib/http";
 import { createRateLimiter } from "./_lib/ratelimit";
 import { sendCapiEvent, clientSignals } from "./_lib/capi";
 import { validateAnalyticsEvent } from "../../shared/analytics-events.js";
+import { loadTrackingConfig, recordPixelStat, resolvePixels } from "../_lib/trackingConfig";
 
 // Generous for a real visitor — a page view plus a checkout, times a few tabs
 // and reloads — and low enough that a script cannot flood the ad account.
@@ -70,6 +71,8 @@ const bodySchema = z.object({
   contentType: z.string().trim().max(40).optional(),
   contentIds: z.array(z.string().trim().min(1).max(100)).max(10).optional(),
   analytics: analyticsSchema.optional(),
+  /** Landing page / product slug — picks the pixel, exactly as the browser did. */
+  page: z.string().trim().regex(/^[a-z0-9][a-z0-9-]{0,79}$/).optional(),
 });
 
 /**
@@ -176,6 +179,13 @@ export const onRequest: AppFunction = async (ctx) => {
   /* ── Path 2: Meta, exactly as before ──────────────────────────────────── */
   if (!hasMeta) return json({ ok: true }, 202, CORS);
 
+  const dbUrlForConfig = resolveDatabaseUrl(ctx.env);
+  const prisma = dbUrlForConfig ? getPrisma(dbUrlForConfig) : null;
+  const config = await loadTrackingConfig(prisma);
+  const pixelId = resolvePixels(config, b.page ?? b.analytics?.landingPage).meta;
+  // Meta switched off in Settings → nothing to send. Not an error.
+  if (!pixelId) return json({ ok: true }, 202, CORS);
+
   const send = sendCapiEvent(
     ctx.env.META_ACCESS_TOKEN,
     {
@@ -193,8 +203,10 @@ export const onRequest: AppFunction = async (ctx) => {
       custom: buildCustomData(b),
     },
     ctx.data.reqId,
-    ctx.env.META_TEST_EVENT_CODE,
-  ).then((result) => {
+    config.meta.testEventCode || ctx.env.META_TEST_EVENT_CODE,
+    pixelId,
+  ).then(async (result) => {
+    if (!result.skipped) await recordPixelStat(prisma, "meta", pixelId, b.eventName as string, result.ok);
     if (!result.ok && !result.skipped) {
       log("warn", { reqId: ctx.data.reqId, msg: "track_failed", event: b.eventName, detail: result.detail });
     }

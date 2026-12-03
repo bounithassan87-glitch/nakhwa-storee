@@ -1,13 +1,9 @@
 import { Search, RefreshCw } from "lucide-react";
-import { Select } from "@/components/ui/Select";
 import { Button } from "@/components/ui/Button";
-import { STATUS_OPTIONS } from "../status";
 
 export interface ToolbarProps {
   q: string;
   setQ: (v: string) => void;
-  status: string;
-  setStatus: (v: string) => void;
   city: string;
   setCity: (v: string) => void;
   dateFrom: string;
@@ -19,11 +15,11 @@ export interface ToolbarProps {
 }
 
 const field =
-  "h-11 rounded-xl border border-line bg-bg px-4 text-sm text-ink outline-none transition placeholder:text-faint focus:border-brand focus:ring-2 focus:ring-brand/20";
+  "h-10 rounded-xl border border-line bg-surface px-3.5 text-sm text-ink outline-none transition placeholder:text-faint focus:border-brand focus:ring-2 focus:ring-brand/20";
 
 export function OrdersToolbar(p: ToolbarProps) {
   return (
-    <div className="mb-4 grid gap-3 rounded-2xl border border-line bg-surface p-4 md:grid-cols-2 xl:grid-cols-6">
+    <div className="mb-4 grid gap-3 rounded-2xl border border-line bg-surface p-4 md:grid-cols-2 xl:grid-cols-5">
       <div className="relative xl:col-span-2">
         <Search className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
         <input
@@ -33,15 +29,6 @@ export function OrdersToolbar(p: ToolbarProps) {
           className={`${field} w-full pe-10`}
         />
       </div>
-
-      <Select value={p.status} onChange={(e) => p.setStatus(e.target.value)} aria-label="الحالة">
-        <option value="">كل الحالات</option>
-        {STATUS_OPTIONS.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </Select>
 
       <input
         value={p.city}

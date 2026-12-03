@@ -38,7 +38,7 @@ const addNote: AppFunction = async ({ request, env, params, data }) => {
     const order = await prisma.order.findUnique({ where: { id: orderId }, select: { status: true } });
     if (!order) return json({ ok: false, error: "not_found" }, 404);
     const event = await prisma.orderEvent.create({
-      data: { orderId, status: order.status, note: parsed.data.note, actor },
+      data: { orderId, status: order.status, note: parsed.data.note, actor, isNote: true },
     });
     return json({ ok: true, data: event }, 201);
   } catch (err) {

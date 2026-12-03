@@ -9,7 +9,13 @@ export type OrderStatus =
   | "DELIVERED"
   | "RETURNED"
   | "CANCELLED"
-  | "REJECTED";
+  | "REJECTED"
+  // Call-centre confirmation stages
+  | "NO_ANSWER"
+  | "CALL_BACK"
+  | "POSTPONED"
+  | "WRONG_NUMBER"
+  | "DUPLICATE";
 
 export interface OrderItem {
   colorName: string;
@@ -83,6 +89,10 @@ export interface Order {
   /** Storefront the order arrived from — see `sourceLabel()`. */
   source: string;
   createdAt: string;
+  /** When to call again (CALL_BACK / POSTPONED). */
+  followUpAt?: string | null;
+  /** Times the customer was marked as not answering. */
+  callAttempts?: number;
   customer: OrderCustomer;
   items: OrderItem[];
   product: OrderProduct | null;
@@ -103,11 +113,17 @@ export interface OrdersParams {
   dateTo: string;
   sort: SortField;
   order: SortOrder;
+  /** "1" → only orders whose follow-up time has come. */
+  due?: string;
 }
 
 export interface OrdersResponse {
   ok: true;
   data: Order[];
+  /** Orders per stage, across all orders (ignores filters). */
+  statusCounts?: Partial<Record<OrderStatus, number>>;
+  /** Call-backs / postponed orders whose follow-up time has come. */
+  dueFollowUps?: number;
   total: number;
   page: number;
   pageSize: number;

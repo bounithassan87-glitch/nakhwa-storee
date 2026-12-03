@@ -1,6 +1,7 @@
 // Campaign metrics engine — the single source of truth. All performance figures
 // are DERIVED from raw ad inputs + attributed (non-cancelled) orders. Nothing
 // here is stored. Money values are integer centimes; ratios are plain numbers.
+import { isLostStatus } from "./orderWorkflow";
 
 export interface CampaignRaw {
   budget: number;
@@ -34,7 +35,7 @@ export interface CampaignMetrics {
 const div = (a: number, b: number): number => (b > 0 ? a / b : 0);
 
 export function computeMetrics(raw: CampaignRaw, rows: AttributedRow[]): CampaignMetrics {
-  const live = rows.filter((r) => r.status !== "CANCELLED");
+  const live = rows.filter((r) => !isLostStatus(r.status));
   const orders = live.length;
   const revenue = live.reduce((a, r) => a + r.totalPrice, 0);
   const customers = new Set(live.map((r) => r.customerId)).size;

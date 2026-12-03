@@ -15,6 +15,7 @@ import { json, log } from "../../../../_lib/http";
 import { roleCan } from "../../_lib/permissions";
 import { writeAudit, clientIp } from "../../_lib/audit";
 import { sendConfirmationWhatsApp } from "../../_lib/whatsappConfirm";
+import { AWAITING_CONFIRMATION, type OrderStatus } from "../../_lib/orderWorkflow";
 
 export const onRequest: AppFunction = async ({ request, env, params, data }) => {
   if (request.method !== "POST") {
@@ -41,7 +42,7 @@ export const onRequest: AppFunction = async ({ request, env, params, data }) => 
 
     // Only for an order the shop has actually confirmed. Resending on a PENDING
     // order would tell a customer their order is confirmed when it is not.
-    if (order.status === "PENDING") {
+    if (AWAITING_CONFIRMATION.includes(order.status as OrderStatus)) {
       return json({ ok: false, error: "not_confirmed", status: order.status }, 409);
     }
 

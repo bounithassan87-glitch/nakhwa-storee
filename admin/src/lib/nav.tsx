@@ -6,6 +6,7 @@ import {
   Package,
   BarChart3,
   Megaphone,
+  Radar,
   Settings,
   UserCircle,
   type LucideIcon,
@@ -26,6 +27,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/products", label: "المنتجات", icon: Package },
   { to: "/analytics", label: "الإحصائيات", icon: BarChart3 },
   { to: "/marketing", label: "التسويق والحملات", icon: Megaphone },
+  { to: "/pixel", label: "البيكسل والتتبع", icon: Radar },
   { to: "/settings", label: "الإعدادات", icon: Settings },
   { to: "/profile", label: "الملف الشخصي", icon: UserCircle },
 ];

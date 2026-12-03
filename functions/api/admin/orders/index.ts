@@ -1,9 +1,7 @@
 // GET /api/admin/orders — list orders with pagination, search, sort, filters.
-// Reads only (no schema change). Runs on the Cloudflare Workers runtime.
-//
-// ⚠️ AUTH: this exposes customer PII (phone, address). It MUST be protected by
-// real admin authentication/authorization before being deployed. See
-// admin/ORDERS-MODULE.md §Security. It is currently used only in local dev.
+// Read-only. Admin auth is enforced by the admin _middleware.
+// `status` accepts one stage or a comma-separated list; `due=1` keeps only
+// orders whose follow-up time has passed.
 import type { Prisma } from "@prisma/client";
 import type { AppFunction } from "../../../_lib/context";
 import { resolveDatabaseUrl } from "../../../_lib/env";
@@ -43,9 +41,16 @@ const listOrders: AppFunction = async ({ request, env, data }) => {
 
   const where: Prisma.OrderWhereInput = {};
   const and: Prisma.OrderWhereInput[] = [];
-  if (status && (STATUSES as readonly string[]).includes(status)) {
-    where.status = status as (typeof STATUSES)[number];
-  }
+  // One stage, or several separated by commas (the stage tabs group them).
+  // Unknown values are ignored rather than rejected, so an old bookmark still loads.
+  const statuses = status
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is (typeof STATUSES)[number] => (STATUSES as readonly string[]).includes(s));
+  if (statuses.length === 1) where.status = statuses[0];
+  else if (statuses.length > 1) where.status = { in: statuses };
+  // Only orders whose follow-up time has come (call-back reminders).
+  if (p.get("due") === "1") and.push({ followUpAt: { lte: new Date() } });
   if (q) {
     and.push({
       OR: [
@@ -87,6 +92,7 @@ const listOrders: AppFunction = async ({ request, env, data }) => {
           customer: true,
           items: { include: { product: { select: { name: true, slug: true } } } },
           shipment: true,
+          _count: { select: { events: { where: { status: "NO_ANSWER", isNote: false } } } },
         },
       }),
       // Global status snapshot for the shipping KPIs (unfiltered).
@@ -101,6 +107,10 @@ const listOrders: AppFunction = async ({ request, env, data }) => {
 
     const statusCounts = Object.fromEntries(STATUSES.map((s) => [s, 0])) as Record<string, number>;
     for (const g of grouped) statusCounts[g.status] = g._count._all;
+    // Follow-ups that are due now, for the reminder chip on the stage tabs.
+    const dueFollowUps = await prisma.order.count({
+      where: { followUpAt: { lte: new Date() }, status: { in: ["CALL_BACK", "POSTPONED"] } },
+    });
 
     const data = rows.map((o) => ({
       id: o.id,
@@ -115,6 +125,9 @@ const listOrders: AppFunction = async ({ request, env, data }) => {
       // sent. Shown as the "المصدر" column.
       source: o.source,
       createdAt: o.createdAt,
+      followUpAt: o.followUpAt,
+      /** Times the customer was marked as not answering. */
+      callAttempts: o._count.events,
       // Confirmation WhatsApp, so the drawer can show its state without a
       // second request. Read-only summary; the send path is server-side.
       whatsapp: {
@@ -149,6 +162,7 @@ const listOrders: AppFunction = async ({ request, env, data }) => {
       ok: true,
       data,
       statusCounts,
+      dueFollowUps,
       companies: companyRows.map((c) => c.company).filter(Boolean),
       total,
       page,

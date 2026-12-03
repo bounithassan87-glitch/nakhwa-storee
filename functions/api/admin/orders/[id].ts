@@ -7,13 +7,22 @@ import type { AppFunction } from "../../../_lib/context";
 import { resolveDatabaseUrl } from "../../../_lib/env";
 import { getPrisma } from "../../../_lib/db";
 import { json, log } from "../../../_lib/http";
-import { canTransition, isOrderStatus, ORDER_STATUSES, type OrderStatus } from "../_lib/orderWorkflow";
+import {
+  canTransition,
+  FOLLOW_UP_STATUSES,
+  isOrderStatus,
+  ORDER_STATUSES,
+  REPEATABLE_STATUSES,
+  type OrderStatus,
+} from "../_lib/orderWorkflow";
 import { sendConfirmationWhatsApp } from "../_lib/whatsappConfirm";
 import { toSpaceSellerBlock } from "../../../../shared/spaceseller-view.js";
 
 const bodySchema = z.object({
   status: z.enum(ORDER_STATUSES),
   note: z.string().trim().max(500).optional(),
+  /** When to call again — only for CALL_BACK / POSTPONED. ISO date-time. */
+  followUpAt: z.string().datetime({ offset: true }).nullable().optional(),
 });
 
 export const onRequest: AppFunction = async (ctx) => {
@@ -48,6 +57,9 @@ async function loadDetail(prisma: ReturnType<typeof getPrisma>, id: string) {
     paymentMethod: order.paymentMethod,
     createdAt: order.createdAt,
     updatedAt: order.updatedAt,
+    followUpAt: order.followUpAt,
+    /** How many times the call centre marked the customer as not answering. */
+    callAttempts: order.events.filter((e) => e.status === "NO_ANSWER" && !e.isNote).length,
     customer: {
       fullName: order.customer.fullName,
       phone: order.customer.phone,
@@ -92,6 +104,7 @@ async function loadDetail(prisma: ReturnType<typeof getPrisma>, id: string) {
       id: e.id,
       status: e.status,
       note: e.note,
+      isNote: e.isNote,
       actor: e.actor,
       createdAt: e.createdAt,
     })),
@@ -141,15 +154,22 @@ const transition: AppFunction = async ({ request, env, params, data, waitUntil }
     if (!current) return json({ ok: false, error: "not_found" }, 404);
     if (!isOrderStatus(current.status)) return json({ ok: false, error: "server_error" }, 500);
 
-    if (current.status === target) {
+    // A repeatable stage may be set again: one more call attempt, or a new
+    // follow-up date. Anything else set to itself is a no-op the UI should not send.
+    const repeat = current.status === target && REPEATABLE_STATUSES.includes(target);
+    if (current.status === target && !repeat) {
       return json({ ok: false, error: "no_change", from: current.status }, 409);
     }
-    if (!canTransition(current.status, target)) {
+    if (!repeat && !canTransition(current.status, target)) {
       return json({ ok: false, error: "invalid_transition", from: current.status, to: target }, 409);
     }
 
     await prisma.$transaction(async (tx) => {
-      await tx.order.update({ where: { id }, data: { status: target } });
+      // The follow-up date belongs to CALL_BACK / POSTPONED only; every other
+      // stage clears it so a stale reminder can never resurface.
+      const followUpAt =
+        FOLLOW_UP_STATUSES.includes(target) && parsed.data.followUpAt ? new Date(parsed.data.followUpAt) : null;
+      await tx.order.update({ where: { id }, data: { status: target, followUpAt } });
       await tx.orderEvent.create({
         data: { orderId: id, status: target, note: parsed.data.note ?? null, actor },
       });

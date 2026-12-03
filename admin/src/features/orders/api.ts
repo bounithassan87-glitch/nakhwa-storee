@@ -9,11 +9,22 @@ export function fetchOrders(params: OrdersParams, signal?: AbortSignal): Promise
   return apiGet<OrdersResponse>(`/api/admin/orders?${qs.toString()}`, signal);
 }
 
+export interface StatusChangeOptions {
+  /** Internal note recorded on the timeline with this change. */
+  note?: string;
+  /** ISO date-time to call again — CALL_BACK / POSTPONED only. */
+  followUpAt?: string | null;
+}
+
 export function updateOrderStatus(
   id: string,
   status: OrderStatus,
-): Promise<{ ok: true; order: Pick<Order, "id" | "orderNumber" | "status"> }> {
-  return apiPatch(`/api/admin/orders/${encodeURIComponent(id)}`, { status });
+  opts: StatusChangeOptions = {},
+): Promise<{ ok: true; data: Order }> {
+  const body: Record<string, unknown> = { status };
+  if (opts.note) body.note = opts.note;
+  if (opts.followUpAt) body.followUpAt = opts.followUpAt;
+  return apiPatch(`/api/admin/orders/${encodeURIComponent(id)}`, body);
 }
 
 /**

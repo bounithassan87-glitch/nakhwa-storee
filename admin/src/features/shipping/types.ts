@@ -17,6 +17,7 @@ export interface TimelineEvent {
   id: string;
   status: OrderStatus;
   note: string | null;
+  isNote?: boolean;
   actor: string | null;
   createdAt: string;
 }
@@ -45,6 +46,8 @@ export interface OrderDetail {
   paymentMethod: string;
   createdAt: string;
   updatedAt: string;
+  followUpAt?: string | null;
+  callAttempts?: number;
   customer: OrderCustomer;
   items: OrderItem[];
   shipment: Shipment | null;

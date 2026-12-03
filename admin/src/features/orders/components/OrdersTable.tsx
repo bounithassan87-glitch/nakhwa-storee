@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { cn } from "@/lib/cn";
 import { STATUS_META } from "../status";
+import { StageHint } from "./StageHint";
 import { sourceLabel } from "../source";
 import { formatMoney, formatDate } from "@/lib/format";
 import { OrderActions } from "./OrderActions";
@@ -91,6 +92,7 @@ export function OrdersTable({
                 <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">{formatMoney(o.totalPrice)}</td>
                 <td className="px-4 py-3">
                   <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
+                  <StageHint order={o} />
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDate(o.createdAt)}</td>
                 <td className="px-4 py-3">

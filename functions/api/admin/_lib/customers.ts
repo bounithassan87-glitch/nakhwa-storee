@@ -1,6 +1,7 @@
 // Shared customer-analytics helpers for the admin Customers CRM. Lives under
 // _lib so Cloudflare Pages does not route it. All stats are DERIVED from order
 // history — there is no customer stats/tag column, so nothing here writes.
+import { isLostStatus } from "./orderWorkflow";
 
 export type CustomerTag = "NEW" | "RETURNING" | "VIP" | "HIGH_RISK";
 
@@ -53,7 +54,7 @@ export function statsFromOrders(
   for (const o of orders) {
     totalRevenue += o.totalPrice;
     if (o.status === "DELIVERED") delivered++;
-    if (o.status === "CANCELLED") cancelled++;
+    if (isLostStatus(o.status)) cancelled++;
     const t = o.createdAt.getTime();
     if (first === null || t < first) first = t;
     if (last === null || t > last) last = t;
