@@ -1,31 +1,38 @@
 @import "tailwindcss";
 
-/* ── Design tokens (premium khaki-luxury, consistent with the landing page) ── */
+/* ── Design tokens — Bellevia: clean light surfaces, deep green + warm gold ── */
 @theme {
   --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand: #7c7043;
-  --color-brand-dark: #5e552f;
-  --color-brand-light: #a0956a;
-  --color-brand-soft: #efe9d6;
-  --color-gold: #b8912f;
+  --color-brand: #2d5b2f;
+  --color-brand-dark: #1e4422;
+  --color-brand-light: #5d8f24;
+  --color-brand-soft: #eef5e6;
+  --color-gold: #e8a900;
+  --color-gold-soft: #fcefcb;
 
-  --color-sidebar: #201b12;
-  --color-sidebar-soft: #2c2618;
+  /* Deep green: toasts, the logo mark and text on gold. */
+  --color-sidebar: #14301a;
+  --color-sidebar-soft: #1e4422;
 
-  --color-bg: #f6f3ec;
+  --color-bg: #f5f7f3;
   --color-surface: #ffffff;
-  --color-ink: #2a281e;
-  --color-muted: #6b6555;
-  --color-faint: #9a927e;
-  --color-line: #e6dfce;
+  --color-ink: #16261a;
+  --color-muted: #5e7060;
+  --color-faint: #8d9b8f;
+  --color-line: #e3eadd;
 
-  --color-success: #2f855a;
-  --color-success-soft: #e4f2ea;
-  --color-warning: #b7791f;
-  --color-warning-soft: #f7ecd6;
-  --color-danger: #9b2617;
-  --color-danger-soft: #f7e4e0;
+  --color-success: #15803d;
+  --color-success-soft: #e3f4e8;
+  --color-warning: #b45309;
+  --color-warning-soft: #fdf0d5;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdeceb;
+  --color-info: #1d4ed8;
+  --color-info-soft: #e6eefc;
+
+  --shadow-card: 0 1px 2px rgba(20, 48, 26, 0.04), 0 4px 16px rgba(20, 48, 26, 0.05);
+  --shadow-pop: 0 2px 8px rgba(20, 48, 26, 0.07), 0 16px 38px rgba(20, 48, 26, 0.12);
 
   --radius-card: 16px;
 
@@ -146,6 +153,22 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* One quiet focus ring for keyboard users across every control. */
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-brand) 55%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cfd9c8 transparent;
 }
 
 /* thin, unobtrusive scrollbars */

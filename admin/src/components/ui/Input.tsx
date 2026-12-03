@@ -15,7 +15,7 @@ export const Input = forwardRef<HTMLInputElement, Props>(function Input(
       <input
         ref={ref}
         className={cn(
-          "h-11 w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink outline-none transition placeholder:text-faint focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:opacity-60",
+          "h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-sm text-ink outline-none transition placeholder:text-faint hover:border-faint/60 focus:border-brand focus:ring-4 focus:ring-brand/10 disabled:opacity-60",
           className,
         )}
         {...rest}

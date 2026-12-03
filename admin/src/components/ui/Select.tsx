@@ -11,7 +11,7 @@ export function Select({ label, className, children, ...rest }: Props) {
       {label && <span className="mb-1.5 block text-sm font-bold text-ink">{label}</span>}
       <select
         className={cn(
-          "h-11 w-full rounded-xl border border-line bg-bg px-3 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20",
+          "h-10 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink outline-none transition hover:border-faint/60 focus:border-brand focus:ring-4 focus:ring-brand/10",
           className,
         )}
         {...rest}

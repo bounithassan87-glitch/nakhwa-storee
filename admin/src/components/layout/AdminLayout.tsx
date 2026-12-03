@@ -63,10 +63,12 @@ export default function AdminLayout() {
         {/* Sits above the scroll area so the reason push is not working is
             seen on arrival, not scrolled past. Renders nothing once it is. */}
         <PushStatusBanner />
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">
+        <main className="flex-1 overflow-y-auto px-4 py-5 md:px-8 md:py-7">
+          <div className="mx-auto w-full max-w-[1400px]">
           <Suspense fallback={<div className="grid min-h-[50vh] place-items-center"><Spinner className="h-7 w-7 text-brand" /></div>}>
             <Outlet />
           </Suspense>
+          </div>
         </main>
       </div>
 

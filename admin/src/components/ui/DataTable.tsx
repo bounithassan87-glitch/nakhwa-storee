@@ -25,9 +25,9 @@ export function DataTable({
       <div className="overflow-x-auto">
         <table className="w-full text-right text-sm">
           <thead>
-            <tr className="border-b border-line bg-brand-soft/40 text-muted">
+            <tr className="border-b border-line bg-bg/70 text-xs text-muted">
               {columns.map((c) => (
-                <th key={c.key} className={cn("whitespace-nowrap px-4 py-3 font-bold", c.className)}>
+                <th key={c.key} className={cn("whitespace-nowrap px-4 py-3 font-bold tracking-wide", c.className)}>
                   {c.header}
                 </th>
               ))}
