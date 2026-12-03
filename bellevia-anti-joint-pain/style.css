@@ -242,7 +242,7 @@ svg[class] { overflow: visible; }
 
 .head__in { display: flex; align-items: center; gap: 16px; height: var(--head-h); }
 .head__logo { flex: none; display: block; }
-.head__logo img { width: 116px; height: auto; }
+.head__logo img { width: 140px; height: auto; }
 
 .head__nav { display: none; margin-inline-start: auto; gap: 26px; }
 .head__nav a {
@@ -257,7 +257,7 @@ svg[class] { overflow: visible; }
 @media (min-width: 900px) {
   .head__nav { display: flex; }
   .head__cta { margin-inline-start: 0; }
-  .head__logo img { width: 132px; }
+  .head__logo img { width: 156px; }
 }
 
 /* ── 06 · Hero ──────────────────────────────────────────────────────────── */
@@ -1122,7 +1122,7 @@ svg[class] { overflow: visible; }
 /* The supplied logo is deep green ink on transparent — invisible against the
    footer. Knocked back to a white monochrome mark, which is what a wordmark
    normally does on a dark ground. */
-.foot__brand img { width: 140px; margin-bottom: 12px; filter: brightness(0) invert(1); opacity: .92; }
+.foot__brand img { width: 150px; margin-bottom: 12px; filter: brightness(0) invert(1); opacity: .92; }
 .foot h2 { font-size: .82rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 14px; }
 .foot ul { display: grid; gap: 9px; }
 .foot a { color: #C4D2C1; text-decoration: none; }

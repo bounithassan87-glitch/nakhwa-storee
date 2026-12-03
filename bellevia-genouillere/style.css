@@ -122,7 +122,7 @@ fieldset { border: 0; min-width: 0; }
 /* ── 03 · Header ────────────────────────────────────────────────────────── */
 .head { background: var(--white); border-bottom: 1px solid var(--line); }
 .head__in { display: flex; justify-content: center; padding-block: 12px; }
-.head__logo img { width: 112px; }
+.head__logo img { width: 150px; height: auto; }
 
 /* ── 04 · Buttons ───────────────────────────────────────────────────────── */
 .btn {
@@ -404,7 +404,7 @@ h1 { font-size: clamp(38px, 11vw, 54px); font-weight: 800; line-height: 1.15; co
 .foot { background: var(--green-dd); color: #CFE0D5; padding-block: 34px 40px; text-align: center; }
 /* The wordmark is dark olive and gold, drawn for light grounds: it gets a
    light plate rather than a filter — inverting a brand mark is recolouring it. */
-.foot__in img { margin: 0 auto 14px; width: 96px; box-sizing: content-box; background: #fff; border-radius: 10px; padding: 6px 10px; }
+.foot__in img { margin: 0 auto 14px; width: 130px; box-sizing: content-box; background: #fff; border-radius: 10px; padding: 6px 10px; }
 .foot__prod { font-weight: 700; color: #fff; }
 .foot__legal { margin-top: 8px; font-size: var(--fs-sm); }
 
