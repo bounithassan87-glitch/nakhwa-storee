@@ -7,7 +7,7 @@ import { buildProductActions } from "../actions";
 import { FeaturedToggle, OldPriceCell, PriceCell, StockCell, Thumb } from "./ProductCells";
 import type { ProductListItem } from "../types";
 
-const TH = "whitespace-nowrap px-4 py-3 font-bold";
+const TH = "whitespace-nowrap px-4 py-3 font-medium";
 
 /**
  * Desktop products table. Hidden below `lg`, where `ProductCard` takes over —
@@ -74,7 +74,7 @@ export function ProductsTable({
 
                 <td className="px-4 py-3">
                   <div className="min-w-0">
-                    <div className="font-bold text-ink">{p.name}</div>
+                    <div className="font-medium text-ink">{p.name}</div>
                     <div className="text-xs text-muted">
                       {p.colorsCount} لون · {p.sizesCount} مقاس
                       {p.sku && <span dir="ltr"> · {p.sku}</span>}

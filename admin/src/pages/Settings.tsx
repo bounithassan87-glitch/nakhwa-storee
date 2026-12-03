@@ -96,8 +96,8 @@ export default function Settings() {
             key={t.key}
             onClick={() => setTab(t.key)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-bold transition",
-              tab === t.key ? "border-brand bg-brand text-white" : "border-line bg-surface text-muted hover:bg-brand-soft",
+              "inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition",
+              tab === t.key ? "border-brand bg-brand text-ink" : "border-line bg-surface text-muted hover:bg-brand-soft",
             )}
           >
             <t.icon className="h-4 w-4" /> {t.label}
@@ -125,7 +125,7 @@ export default function Settings() {
       {tab === "audit" && roleCan(role, "view_audit") && <AuditSection notify={notify} />}
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-bold text-white shadow-lg">
+        <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-medium text-white shadow-lg">
           {toast}
         </div>
       )}

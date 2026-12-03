@@ -25,7 +25,7 @@ function SortHead({
   const active = sort === field;
   return (
     <th className="whitespace-nowrap px-4 py-3">
-      <button onClick={() => onSort(field)} className="inline-flex items-center gap-1 font-bold hover:text-ink">
+      <button onClick={() => onSort(field)} className="inline-flex items-center gap-1 font-medium hover:text-ink">
         {label}
         {active ? (
           order === "asc" ? <ArrowUp className="h-3.5 w-3.5" /> : <ArrowDown className="h-3.5 w-3.5" />
@@ -60,14 +60,14 @@ export function OrdersTable({
         <table className="w-full text-right text-sm">
           <thead>
             <tr className="border-b border-line bg-brand-soft/40 text-muted">
-              <th className="whitespace-nowrap px-4 py-3 font-bold">رقم الطلب</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">الزبون</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">المدينة</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">المصدر</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">رقم الطلب</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">الزبون</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">المدينة</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">المصدر</th>
               <SortHead label="المجموع" field="totalPrice" sort={sort} order={order} onSort={onSort} />
               <SortHead label="الحالة" field="status" sort={sort} order={order} onSort={onSort} />
               <SortHead label="التاريخ" field="createdAt" sort={sort} order={order} onSort={onSort} />
-              <th className="whitespace-nowrap px-4 py-3 font-bold">إجراءات</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">إجراءات</th>
             </tr>
           </thead>
           <tbody>
@@ -80,7 +80,7 @@ export function OrdersTable({
                   highlightIds?.has(o.id) && "bg-success-soft/60",
                 )}
               >
-                <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">{o.orderNumber}</td>
+                <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">{o.orderNumber}</td>
                 <td className="px-4 py-3">
                   <div className="font-medium text-ink">{o.customer.fullName}</div>
                   <div className="text-xs text-muted" dir="ltr">{o.customer.phone}</div>
@@ -89,7 +89,7 @@ export function OrdersTable({
                 <td className="whitespace-nowrap px-4 py-3">
                   <Badge tone={sourceLabel(o.source).tone}>{sourceLabel(o.source).label}</Badge>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">{formatMoney(o.totalPrice)}</td>
+                <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">{formatMoney(o.totalPrice)}</td>
                 <td className="px-4 py-3">
                   <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
                   <StageHint order={o} />

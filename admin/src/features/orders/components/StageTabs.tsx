@@ -42,8 +42,8 @@ export function StageTabs({
                 onChange(t.key);
               }}
               className={cn(
-                "flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold transition-colors",
-                isActive ? "bg-brand text-white shadow-sm" : "text-muted hover:bg-bg hover:text-ink",
+                "flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                isActive ? "bg-brand text-ink shadow-sm" : "text-muted hover:bg-bg hover:text-ink",
               )}
               aria-pressed={isActive}
             >
@@ -70,7 +70,7 @@ export function StageTabs({
           type="button"
           onClick={() => onDueOnly(!dueOnly)}
           className={cn(
-            "flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-bold transition-colors",
+            "flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition-colors",
             dueOnly
               ? "border-gold bg-gold text-sidebar"
               : "border-gold/40 bg-gold-soft text-[#8a5a00] hover:border-gold",

@@ -13,13 +13,13 @@ function OrderToast({ toast, onOpen }: { toast: ToastItem; onOpen: () => void })
   return (
     <div className="min-w-0 flex-1">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="font-black text-ink">🛒 {toast.title}</p>
-        <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-dark">
+        <p className="font-semibold text-ink">🛒 {toast.title}</p>
+        <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-medium text-brand-dark">
           {src.label}
         </span>
       </div>
 
-      <p className="mt-1 truncate text-sm font-bold text-ink">{o.customerName}</p>
+      <p className="mt-1 truncate text-sm font-medium text-ink">{o.customerName}</p>
 
       {o.productName && (
         <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-muted">
@@ -31,12 +31,12 @@ function OrderToast({ toast, onOpen }: { toast: ToastItem; onOpen: () => void })
       <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
         <MapPin className="h-3.5 w-3.5 shrink-0" />
         {o.city}
-        <span className="font-black text-brand-dark">· {formatMoney(o.totalPrice)}</span>
+        <span className="font-semibold text-brand-dark">· {formatMoney(o.totalPrice)}</span>
       </p>
 
       <button
         onClick={onOpen}
-        className="mt-2.5 w-full rounded-xl bg-brand px-3 py-2 text-xs font-black text-white transition hover:bg-brand-dark active:scale-[.98]"
+        className="mt-2.5 w-full rounded-xl bg-brand px-3 py-2 text-xs font-semibold text-ink transition hover:bg-brand/80 active:scale-[.98]"
       >
         عرض الطلب
       </button>
@@ -82,7 +82,7 @@ export function ToastHost() {
             <OrderToast toast={t} onOpen={() => openOrders(t.id)} />
           ) : (
             <div className="min-w-0 flex-1">
-              <p className="font-black text-ink">{t.title}</p>
+              <p className="font-semibold text-ink">{t.title}</p>
               {t.body && <p className="truncate text-sm text-muted">{t.body}</p>}
             </div>
           )}

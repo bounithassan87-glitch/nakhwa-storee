@@ -61,7 +61,7 @@ export default function Login() {
           <div className="mb-8 flex flex-col items-center gap-3 text-center">
             <BrandMark size={52} />
             <div>
-              <h1 className="text-xl font-black tracking-tight text-ink">مرحبا بك في Bellevia</h1>
+              <h1 className="text-xl font-semibold tracking-tight text-ink">مرحبا بك في Bellevia</h1>
               <p className="mt-1 text-sm text-muted">سجّلي الدخول إلى لوحة التحكم</p>
             </div>
           </div>

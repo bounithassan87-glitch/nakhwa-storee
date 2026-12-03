@@ -35,7 +35,7 @@ function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-line bg-bg p-3">
       <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 text-lg font-black text-ink">{value}</p>
+      <p className="mt-1 text-lg font-semibold text-ink">{value}</p>
     </div>
   );
 }
@@ -158,7 +158,7 @@ export function CampaignDrawer({
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: PLATFORM_META[campaign.platform].color }} />
               {PLATFORM_META[campaign.platform].label}
             </span>
-            <span className="text-lg font-black text-brand-dark ms-auto">{formatX(m.roas)}</span>
+            <span className="text-lg font-semibold text-brand-dark ms-auto">{formatX(m.roas)}</span>
           </div>
 
           {overBudget && (
@@ -171,7 +171,7 @@ export function CampaignDrawer({
           <div className="flex flex-wrap gap-1.5 border-b border-line pb-2">
             {TABS.map((t) => (
               <button key={t.key} onClick={() => setTab(t.key)}
-                className={`rounded-lg px-3 py-1.5 text-sm font-bold ${tab === t.key ? "bg-brand text-white" : "text-muted hover:bg-brand-soft"}`}>
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === t.key ? "bg-brand text-ink" : "text-muted hover:bg-brand-soft"}`}>
                 {t.label}
               </button>
             ))}
@@ -200,7 +200,7 @@ export function CampaignDrawer({
               </p>
               {canManage && (
                 <details className="rounded-xl border border-line p-3">
-                  <summary className="cursor-pointer text-sm font-bold text-ink">تعديل الحملة</summary>
+                  <summary className="cursor-pointer text-sm font-medium text-ink">تعديل الحملة</summary>
                   <div className="mt-3">
                     <CampaignForm initial={campaign} submitLabel="حفظ التعديلات" onSubmit={(input) => save(input)} />
                   </div>
@@ -245,10 +245,10 @@ export function CampaignDrawer({
                   {campaign.orders.map((o) => (
                     <li key={o.id} className="flex items-center gap-2 rounded-xl border border-line bg-bg px-3 py-2 text-sm">
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold text-ink">{o.orderNumber}</div>
+                        <div className="font-medium text-ink">{o.orderNumber}</div>
                         <div className="text-xs text-muted">{o.customer.fullName} · {o.customer.city}</div>
                       </div>
-                      <span className="font-bold text-ink">{formatMoney(o.totalPrice)}</span>
+                      <span className="font-medium text-ink">{formatMoney(o.totalPrice)}</span>
                       {canManage && (
                         <button onClick={() => unattribute(o.id)} disabled={busy} className="grid h-7 w-7 place-items-center rounded text-muted hover:bg-danger-soft hover:text-danger" aria-label="إزالة">
                           <Trash2 className="h-4 w-4" />
@@ -268,8 +268,8 @@ export function CampaignDrawer({
               <ul className="space-y-2">
                 {campaign.customers.map((c, i) => (
                   <li key={i} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-bg px-3 py-2 text-sm">
-                    <div><div className="font-bold text-ink">{c.name}</div><div className="text-xs text-muted" dir="ltr">{c.phone}</div></div>
-                    <div className="text-end"><div className="font-bold text-ink">{formatMoney(c.revenue)}</div><div className="text-xs text-muted">{c.orders} طلب</div></div>
+                    <div><div className="font-medium text-ink">{c.name}</div><div className="text-xs text-muted" dir="ltr">{c.phone}</div></div>
+                    <div className="text-end"><div className="font-medium text-ink">{formatMoney(c.revenue)}</div><div className="text-xs text-muted">{c.orders} طلب</div></div>
                   </li>
                 ))}
               </ul>
@@ -283,7 +283,7 @@ export function CampaignDrawer({
                   <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" />
                   <div>
                     <div className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="font-bold text-ink">{EVENT_LABEL[e.type] ?? e.type}</span>
+                      <span className="font-medium text-ink">{EVENT_LABEL[e.type] ?? e.type}</span>
                       <span className="text-xs text-faint">{formatDate(e.createdAt)}</span>
                     </div>
                     {e.note && <p className="text-sm text-muted">{e.note}</p>}
@@ -307,7 +307,7 @@ export function CampaignDrawer({
             </div>
           )}
 
-          {toast && <div className="rounded-xl bg-sidebar px-3 py-2 text-center text-sm font-bold text-white">{toast}</div>}
+          {toast && <div className="rounded-xl bg-sidebar px-3 py-2 text-center text-sm font-medium text-white">{toast}</div>}
         </div>
       ) : null}
     </Drawer>

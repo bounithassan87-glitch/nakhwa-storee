@@ -58,7 +58,7 @@ const shortDay = (iso: string) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-6">
-      <h2 className="mb-3 text-base font-black text-ink">{title}</h2>
+      <h2 className="mb-3 text-base font-semibold text-ink">{title}</h2>
       {children}
     </section>
   );
@@ -93,7 +93,7 @@ function FunnelStep({
     <div className="mb-2">
       <div className="mb-1 flex items-baseline justify-between gap-3">
         <span className="text-sm text-muted">{label}</span>
-        <span className="text-sm font-bold text-ink">
+        <span className="text-sm font-medium text-ink">
           {value.toLocaleString("ar-MA")}
           {rate !== undefined && <span className="ms-2 text-xs text-faint">{funnelPct(rate)}</span>}
         </span>
@@ -111,7 +111,7 @@ function FunnelStep({
 function ChartCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="p-5">
-      <h3 className="mb-4 font-bold text-ink">{title}</h3>
+      <h3 className="mb-4 font-medium text-ink">{title}</h3>
       {children}
     </Card>
   );
@@ -352,12 +352,12 @@ export default function Analytics() {
                       <table className="w-full min-w-[520px] text-sm">
                         <thead>
                           <tr className="border-b border-line text-start text-xs text-faint">
-                            <th className="py-2 text-start font-bold">الصفحة</th>
-                            <th className="py-2 text-start font-bold">الزوار</th>
-                            <th className="py-2 text-start font-bold">بداو</th>
-                            <th className="py-2 text-start font-bold">طلبات</th>
-                            <th className="py-2 text-start font-bold">مخلّي</th>
-                            <th className="py-2 text-start font-bold">التحويل</th>
+                            <th className="py-2 text-start font-medium">الصفحة</th>
+                            <th className="py-2 text-start font-medium">الزوار</th>
+                            <th className="py-2 text-start font-medium">بداو</th>
+                            <th className="py-2 text-start font-medium">طلبات</th>
+                            <th className="py-2 text-start font-medium">مخلّي</th>
+                            <th className="py-2 text-start font-medium">التحويل</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -366,7 +366,7 @@ export default function Analytics() {
                               <td className="py-2 font-medium text-ink" dir="ltr">{p.landingPage}</td>
                               <td className="py-2 text-muted">{p.visitors.toLocaleString("ar-MA")}</td>
                               <td className="py-2 text-muted">{p.formStarts.toLocaleString("ar-MA")}</td>
-                              <td className="py-2 font-bold text-ink">{p.orders.toLocaleString("ar-MA")}</td>
+                              <td className="py-2 font-medium text-ink">{p.orders.toLocaleString("ar-MA")}</td>
                               <td className="py-2 text-muted">{p.abandoned.toLocaleString("ar-MA")}</td>
                               <td className="py-2 text-muted">{funnelPct(p.rates.conversion)}</td>
                             </tr>

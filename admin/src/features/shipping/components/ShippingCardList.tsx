@@ -23,7 +23,7 @@ export function ShippingCardList({
       renderHead={(o) => (
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-ink">{o.orderNumber}</span>
+            <span className="font-medium text-ink">{o.orderNumber}</span>
             <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
           </div>
           <p className="mt-1 truncate text-sm font-medium text-ink">{o.customer.fullName}</p>
@@ -50,7 +50,7 @@ export function ShippingCardList({
             </span>
           ),
         },
-        { label: "المجموع", value: <span className="font-bold text-ink">{formatMoney(o.totalPrice)}</span> },
+        { label: "المجموع", value: <span className="font-medium text-ink">{formatMoney(o.totalPrice)}</span> },
         { label: "التاريخ", value: <span className="text-muted">{formatDate(o.createdAt)}</span> },
       ]}
     />

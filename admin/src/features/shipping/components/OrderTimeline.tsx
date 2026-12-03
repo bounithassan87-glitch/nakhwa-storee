@@ -35,7 +35,7 @@ function Node({
       </span>
       <div className="pb-5">
         <div className="flex flex-wrap items-baseline gap-x-2">
-          <span className="font-bold text-ink">{title}</span>
+          <span className="font-medium text-ink">{title}</span>
           <span className="text-xs text-faint">{time}</span>
         </div>
         {note && <p className="mt-0.5 text-sm text-muted">{note}</p>}
@@ -50,12 +50,12 @@ export function OrderTimeline({ createdAt, events }: { createdAt: string; events
     <ul className="space-y-0">
       <li className="relative flex gap-3 ps-1">
         {events.length > 0 && <span className="absolute top-5 h-full w-px bg-line" style={{ insetInlineStart: "0.6875rem" }} />}
-        <span className="relative z-10 mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-dark text-white">
+        <span className="relative z-10 mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-white">
           <PackagePlus className="h-3.5 w-3.5" />
         </span>
         <div className="pb-5">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-bold text-ink">تم إنشاء الطلب</span>
+            <span className="font-medium text-ink">تم إنشاء الطلب</span>
             <span className="text-xs text-faint">{formatDate(createdAt)}</span>
           </div>
         </div>

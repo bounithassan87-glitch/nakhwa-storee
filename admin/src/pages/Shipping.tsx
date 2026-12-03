@@ -118,7 +118,7 @@ export default function Shipping() {
       />
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-bold text-white shadow-lg">
+        <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-medium text-white shadow-lg">
           {toast}
         </div>
       )}

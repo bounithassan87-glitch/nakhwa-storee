@@ -39,7 +39,7 @@ export function Thumb({ url, alt, size = "md" }: { url: string | null; alt: stri
 export function PriceCell({ product }: { product: ProductListItem }) {
   const onOffer = product.offerPrice != null && product.offerPrice < product.basePrice;
   return (
-    <span className={cn("font-bold", onOffer ? "text-success" : "text-ink")}>
+    <span className={cn("font-medium", onOffer ? "text-success" : "text-ink")}>
       {formatMoney(effectivePrice(product))}
     </span>
   );
@@ -68,7 +68,7 @@ export function OldPriceCell({ product }: { product: ProductListItem }) {
 export function StockCell() {
   return (
     <span
-      className="inline-flex items-center rounded-full bg-line/60 px-2.5 py-1 text-xs font-bold text-faint"
+      className="inline-flex items-center rounded-full bg-line/60 px-2.5 py-1 text-xs font-medium text-faint"
       title="تتبّع المخزون غير مفعّل بعد — سيُضاف مع نظام إدارة المخزون."
     >
       غير متاح

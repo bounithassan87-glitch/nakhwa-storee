@@ -136,7 +136,7 @@ export function ActionMenu({ items, label = "إجراءات" }: { items: ActionI
                   item.onSelect();
                 }}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-bold transition",
+                  "flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition",
                   "disabled:cursor-not-allowed disabled:opacity-40",
                   item.tone === "danger" ? "text-danger hover:bg-danger-soft" : "text-ink hover:bg-brand-soft",
                 )}

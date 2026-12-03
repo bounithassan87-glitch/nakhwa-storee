@@ -14,7 +14,7 @@ import { addOrderNote } from "../api";
 import { useOrderDetail } from "../useOrderDetail";
 
 function SectionTitle({ children }: { children: string }) {
-  return <h3 className="mb-3 text-xs font-black uppercase tracking-wide text-faint">{children}</h3>;
+  return <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-faint">{children}</h3>;
 }
 
 export function ShippingDrawer({
@@ -62,10 +62,10 @@ export function ShippingDrawer({
           <div>
             <div className="flex items-center justify-between">
               <Badge tone={STATUS_META[order.status].tone}>{STATUS_META[order.status].label}</Badge>
-              <span className="text-lg font-black text-brand-dark">{formatMoney(order.totalPrice)}</span>
+              <span className="text-lg font-semibold text-brand-dark">{formatMoney(order.totalPrice)}</span>
             </div>
             <div className="mt-3 rounded-xl border border-line bg-bg p-3 text-sm">
-              <div className="font-bold text-ink">{order.customer.fullName}</div>
+              <div className="font-medium text-ink">{order.customer.fullName}</div>
               <div className="text-muted" dir="ltr">{order.customer.phone}</div>
               <div className="text-muted">{order.customer.city} — {order.customer.address}</div>
               <div className="mt-1 text-xs text-faint">

@@ -153,7 +153,7 @@ export function ProductFormDrawer({
             على المنتج. خليه خاوي وغادي يتصاوب من الاسم.
           </p>
           {slugMsg && (
-            <p className="mt-1 text-xs font-bold text-danger" role="alert">
+            <p className="mt-1 text-xs font-medium text-danger" role="alert">
               {slugMsg}
             </p>
           )}
@@ -168,7 +168,7 @@ export function ProductFormDrawer({
             <Link2 className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold text-ink">صفحة الهبوط</span>
+                <span className="text-sm font-medium text-ink">صفحة الهبوط</span>
                 <Badge tone={landing.tone}>{landing.label}</Badge>
               </div>
               <p className="mt-0.5 font-mono text-xs text-muted" dir="ltr">
@@ -182,7 +182,7 @@ export function ProductFormDrawer({
             <ServerCog className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold text-ink">نظام الطلبات المركزي</span>
+                <span className="text-sm font-medium text-ink">نظام الطلبات المركزي</span>
                 <Badge tone="success">مربوط</Badge>
               </div>
               <p className="mt-0.5 font-mono text-xs text-muted" dir="ltr">
@@ -240,8 +240,8 @@ export function ProductFormDrawer({
             recomputes it the same way and never trusts a price sent by a
             storefront, so this is what the delivery slip will say. */}
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-brand-soft/60 px-3 py-2.5">
-          <span className="text-sm font-bold text-ink">السعر اللي غادي يتخلّص</span>
-          <span className="text-base font-black text-brand-dark">
+          <span className="text-sm font-medium text-ink">السعر اللي غادي يتخلّص</span>
+          <span className="text-base font-semibold text-brand-dark">
             {sellingOk ? formatMoney(selling) : "—"}
           </span>
         </div>
@@ -250,13 +250,13 @@ export function ProductFormDrawer({
           جاي من صفحة الهبوط. المجموع = هاد السعر × الكمية.
         </p>
         {!sellingOk && (f.basePrice !== "" || f.offerPrice !== "") && (
-          <p className="-mt-2 text-xs font-bold text-danger" role="alert">
+          <p className="-mt-2 text-xs font-medium text-danger" role="alert">
             خاص السعر يكون أكبر من 0.
           </p>
         )}
 
         <label className="block">
-          <span className="mb-1.5 block text-sm font-bold text-ink">الوصف</span>
+          <span className="mb-1.5 block text-sm font-medium text-ink">الوصف</span>
           <textarea
             value={f.description}
             onChange={(e) => set({ description: e.target.value })}
@@ -285,7 +285,7 @@ export function ProductFormDrawer({
         </p>
 
         {error && (
-          <p className="rounded-xl bg-danger-soft p-3 text-sm font-bold text-danger" role="alert">
+          <p className="rounded-xl bg-danger-soft p-3 text-sm font-medium text-danger" role="alert">
             {error}
           </p>
         )}

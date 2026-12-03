@@ -25,7 +25,7 @@ export function BarList({
         <li key={it.label}>
           <div className="mb-1 flex items-center justify-between gap-3 text-sm">
             <span className="truncate font-medium text-ink">{it.label}</span>
-            <span className="shrink-0 font-bold text-ink">
+            <span className="shrink-0 font-medium text-ink">
               {formatValue(it.value)}
               {it.hint && <span className="ms-1 text-xs font-normal text-faint">{it.hint}</span>}
             </span>

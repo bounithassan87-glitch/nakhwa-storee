@@ -24,7 +24,7 @@ export function CampaignsCardList({
       renderHead={(c) => (
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="truncate font-bold text-ink">{c.name}</span>
+            <span className="truncate font-medium text-ink">{c.name}</span>
             <Badge tone={STATUS_META[c.status].tone}>{STATUS_META[c.status].label}</Badge>
           </div>
 
@@ -38,9 +38,9 @@ export function CampaignsCardList({
           </p>
 
           <div className="mt-2 flex flex-wrap items-baseline gap-2">
-            <span className="font-bold text-ink">{formatMoney(c.metrics.revenue)}</span>
+            <span className="font-medium text-ink">{formatMoney(c.metrics.revenue)}</span>
             <span
-              className="text-sm font-bold"
+              className="text-sm font-medium"
               style={{ color: c.metrics.roas >= 1 ? "var(--color-success)" : "var(--color-muted)" }}
             >
               ROAS {formatX(c.metrics.roas)}
@@ -51,7 +51,7 @@ export function CampaignsCardList({
       getFields={(c) => [
         { label: "الميزانية", value: <span className="text-muted">{formatMoney(c.budget)}</span> },
         { label: "المصروف", value: <span className="text-muted">{formatMoney(c.spent)}</span> },
-        { label: "الطلبات", value: <span className="font-bold text-ink">{c.metrics.orders}</span> },
+        { label: "الطلبات", value: <span className="font-medium text-ink">{c.metrics.orders}</span> },
         { label: "التاريخ", value: <span className="text-muted">{formatDateOnly(c.startDate)}</span> },
       ]}
     />

@@ -46,7 +46,7 @@ export function Drawer({
         aria-modal="true"
       >
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="font-black text-ink">{title}</h2>
+          <h2 className="font-semibold text-ink">{title}</h2>
           <button
             onClick={onClose}
             className="grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-brand-soft"

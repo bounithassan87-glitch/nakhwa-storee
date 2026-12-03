@@ -31,3 +31,11 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/settings", label: "الإعدادات", icon: Settings },
   { to: "/profile", label: "الملف الشخصي", icon: UserCircle },
 ];
+
+/** The four tabs of the mobile bottom bar; everything else is under "المزيد". */
+export const BOTTOM_NAV: (NavItem & { short: string })[] = [
+  { ...NAV_ITEMS[0], short: "الرئيسية" },
+  { ...NAV_ITEMS[1], short: "الطلبات" },
+  { ...NAV_ITEMS[2], short: "الشحن" },
+  { ...NAV_ITEMS[4], short: "المنتجات" },
+];

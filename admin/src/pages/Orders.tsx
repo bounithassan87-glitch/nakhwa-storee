@@ -13,8 +13,7 @@ import { mergeSpaceSellerResult } from "@shared/spaceseller-view.js";
 import { roleCan } from "@/features/settings/permissions";
 import { useAuth } from "@/auth/AuthContext";
 import { OrdersToolbar } from "@/features/orders/components/OrdersToolbar";
-import { OrdersTable } from "@/features/orders/components/OrdersTable";
-import { OrdersCardList } from "@/features/orders/components/OrdersCardList";
+import { OrderCard } from "@/features/orders/components/OrderCard";
 import { OrderDrawer } from "@/features/orders/components/OrderDrawer";
 import { STAGE_TABS, STATUS_META } from "@/features/orders/status";
 import { StageTabs } from "@/features/orders/components/StageTabs";
@@ -33,12 +32,16 @@ export default function Orders() {
   const [city, setCity] = useState("");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
-  const [sort, setSort] = useState<SortField>("createdAt");
-  const [order, setOrder] = useState<SortOrder>("desc");
+  // Newest first, as the BOUNIX order feed (the card list has no sortable headers).
+  const sort: SortField = "createdAt";
+  const order: SortOrder = "desc";
   const [page, setPage] = useState(1);
 
   const [selected, setSelected] = useState<Order | null>(null);
   const [statusBusy, setStatusBusy] = useState(false);
+  /** The card whose quick action is in flight. */
+  const [pendingId, setPendingId] = useState<string | null>(null);
+  const now = Date.now();
   const [whatsappBusy, setWhatsappBusy] = useState(false);
   const [spacesellerBusy, setSpacesellerBusy] = useState(false);
   const { user } = useAuth();
@@ -107,17 +110,10 @@ export default function Orders() {
     prevIds.current = ids;
   }, [orders]);
 
-  function onSort(f: SortField) {
-    if (sort === f) setOrder((o) => (o === "asc" ? "desc" : "asc"));
-    else {
-      setSort(f);
-      setOrder("desc");
-    }
-  }
-
   async function onChangeStatus(id: string, s: OrderStatus, opts?: StatusChangeOptions) {
     const prevSelected = selected;
     setStatusBusy(true);
+    setPendingId(id);
     setSelected((sel) => (sel && sel.id === id ? { ...sel, status: s } : sel));
     try {
       const fresh = await changeStatus(id, s, opts); // optimistic in the list + revert on error
@@ -137,6 +133,7 @@ export default function Orders() {
       setToast("تعذّر تحديث الحالة");
     } finally {
       setStatusBusy(false);
+      setPendingId(null);
       setTimeout(() => setToast(null), 2200);
     }
   }
@@ -263,8 +260,19 @@ export default function Orders() {
         </div>
       ) : (
         <>
-          <OrdersTable orders={orders} sort={sort} order={order} onSort={onSort} onOpen={setSelected} highlightIds={highlightIds} />
-          <OrdersCardList orders={orders} onOpen={setSelected} highlightIds={highlightIds} />
+          <div className="grid gap-3 lg:grid-cols-2">
+            {orders.map((o) => (
+              <OrderCard
+                key={o.id}
+                order={o}
+                now={now}
+                pending={pendingId === o.id}
+                highlight={highlightIds.has(o.id)}
+                onOpen={() => setSelected(o)}
+                onAction={(s) => void onChangeStatus(o.id, s)}
+              />
+            ))}
+          </div>
           <Pagination page={page} totalPages={totalPages} total={total} onPage={setPage} />
         </>
       )}
@@ -285,7 +293,7 @@ export default function Orders() {
       />
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-bold text-white shadow-lg">
+        <div className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-medium text-white shadow-lg">
           {toast}
         </div>
       )}

@@ -49,7 +49,7 @@ export function SizesManager({
 
   return (
     <Card className="p-5">
-      <h3 className="mb-4 font-bold text-ink">المقاسات ({sizes.length})</h3>
+      <h3 className="mb-4 font-medium text-ink">المقاسات ({sizes.length})</h3>
 
       <ul className="mb-4 space-y-2">
         {sizes.map((s, i) => (

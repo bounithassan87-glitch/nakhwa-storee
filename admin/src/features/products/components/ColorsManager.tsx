@@ -51,7 +51,7 @@ export function ColorsManager({
 
   return (
     <Card className="p-5">
-      <h3 className="mb-4 font-bold text-ink">الألوان ({colors.length})</h3>
+      <h3 className="mb-4 font-medium text-ink">الألوان ({colors.length})</h3>
 
       <ul className="mb-4 space-y-2">
         {colors.map((c, i) => (
@@ -74,7 +74,7 @@ export function ColorsManager({
             <button
               onClick={() => run(() => editColor(productId, c.id, { isActive: !c.isActive }), "")}
               disabled={busy}
-              className={`rounded-lg px-2 py-1 text-xs font-bold ${c.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
+              className={`rounded-lg px-2 py-1 text-xs font-medium ${c.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
               title={c.isActive ? "مفعّل" : "معطّل"}
             >
               {c.isActive ? "مفعّل" : "معطّل"}

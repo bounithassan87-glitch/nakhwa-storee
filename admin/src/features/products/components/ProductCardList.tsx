@@ -45,7 +45,7 @@ export function ProductCardList({
           <Thumb url={p.image} alt={p.name} size="lg" />
 
           <div className="min-w-0 flex-1">
-            <h3 className="truncate font-bold text-ink">{p.name}</h3>
+            <h3 className="truncate font-medium text-ink">{p.name}</h3>
             <p className="mt-0.5 truncate text-xs text-muted">
               {p.colorsCount} لون · {p.sizesCount} مقاس
               {p.sku && <span dir="ltr"> · {p.sku}</span>}

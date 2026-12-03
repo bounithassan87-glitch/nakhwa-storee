@@ -1,6 +1,0 @@
-import{c as m,j as e,e as i}from"./index-DbEo5yan.js";import{C as h}from"./Card-B-Yv885z.js";/**
- * @license lucide-react v0.468.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */const u=m("Search",[["circle",{cx:"11",cy:"11",r:"8",key:"4ej97u"}],["path",{d:"m21 21-4.3-4.3",key:"1qie3q"}]]);function b({items:l,getKey:t,renderHead:n,getFields:d,onOpen:s,getCardClassName:r,className:x}){return e.jsx("ul",{className:i("grid gap-3 lg:hidden",x),children:l.map((a,o)=>e.jsx("li",{style:{animationDelay:`${Math.min(o,12)*30}ms`},className:"animate-row-in",children:e.jsxs(h,{onClick:s?()=>s(a):void 0,className:i("p-4 transition",s&&"cursor-pointer hover:border-brand active:scale-[.995]",r==null?void 0:r(a)),children:[e.jsx("div",{className:"flex items-start gap-3",children:n(a)}),e.jsx("dl",{className:"mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line/70 pt-3 text-xs",children:d(a).map(c=>e.jsxs("div",{className:"flex items-center gap-1.5",children:[e.jsxs("dt",{className:"text-faint",children:[c.label,":"]}),e.jsx("dd",{className:"min-w-0 truncate",children:c.value})]},c.label))})]})},t(a)))})}export{b as D,u as S};

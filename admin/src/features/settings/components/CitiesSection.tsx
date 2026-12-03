@@ -59,7 +59,7 @@ export function CitiesSection({ canManage, notify }: { canManage: boolean; notif
 
   return (
     <Card className="p-5">
-      <h3 className="mb-4 flex items-center gap-2 font-bold text-ink">
+      <h3 className="mb-4 flex items-center gap-2 font-medium text-ink">
         <MapPin className="h-4 w-4 text-brand" /> المدن ({rows.length})
       </h3>
 
@@ -67,17 +67,17 @@ export function CitiesSection({ canManage, notify }: { canManage: boolean; notif
         <table className="w-full text-right text-sm">
           <thead>
             <tr className="border-b border-line text-muted">
-              <th className="px-3 py-2 font-bold">المدينة</th>
-              <th className="px-3 py-2 font-bold">تكلفة الشحن</th>
-              <th className="px-3 py-2 font-bold">أيام التوصيل</th>
-              <th className="px-3 py-2 font-bold">الحالة</th>
+              <th className="px-3 py-2 font-medium">المدينة</th>
+              <th className="px-3 py-2 font-medium">تكلفة الشحن</th>
+              <th className="px-3 py-2 font-medium">أيام التوصيل</th>
+              <th className="px-3 py-2 font-medium">الحالة</th>
               {canManage && <th className="px-3 py-2"></th>}
             </tr>
           </thead>
           <tbody>
             {rows.map((c) => (
               <tr key={c.id} className="border-b border-line/70 last:border-0">
-                <td className="px-3 py-2 font-bold text-ink">{c.name}</td>
+                <td className="px-3 py-2 font-medium text-ink">{c.name}</td>
                 <td className="px-3 py-2">{c.shippingCost != null ? formatMoney(c.shippingCost) : "—"}</td>
                 <td className="px-3 py-2">{c.estimatedDays != null ? `${c.estimatedDays} يوم` : "—"}</td>
                 <td className="px-3 py-2">
@@ -85,7 +85,7 @@ export function CitiesSection({ canManage, notify }: { canManage: boolean; notif
                     <button
                       onClick={() => run(() => editCity(c.id, { isActive: !c.isActive }), "")}
                       disabled={busy}
-                      className={`rounded-lg px-2 py-1 text-xs font-bold ${c.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
+                      className={`rounded-lg px-2 py-1 text-xs font-medium ${c.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
                     >
                       {c.isActive ? "مفعّلة" : "معطّلة"}
                     </button>

@@ -72,7 +72,7 @@ export function ShipmentForm({
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <h4 className="flex items-center gap-2 font-bold text-ink">
+        <h4 className="flex items-center gap-2 font-medium text-ink">
           <Truck className="h-4 w-4 text-brand" /> بيانات الشحنة
         </h4>
         <Button size="sm" onClick={onSave} disabled={saving}>

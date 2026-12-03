@@ -74,7 +74,7 @@ export default function ProductDetail() {
   }, [product]);
 
   const back = (
-    <Link to="/products" className="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-muted hover:text-ink">
+    <Link to="/products" className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink">
       <ArrowRight className="h-4 w-4" /> رجوع إلى المنتجات
     </Link>
   );
@@ -173,7 +173,7 @@ export default function ProductDetail() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="truncate text-xl font-black text-ink">{product.name}</h2>
+              <h2 className="truncate text-xl font-semibold text-ink">{product.name}</h2>
               <Badge tone={PRODUCT_STATUS_META[product.status].tone}>{PRODUCT_STATUS_META[product.status].label}</Badge>
             </div>
             <p className="mt-1 text-xs text-faint">
@@ -215,7 +215,7 @@ export default function ProductDetail() {
         <div className="space-y-4 lg:col-span-2">
           <Card className="p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-bold text-ink">المعلومات الأساسية</h3>
+              <h3 className="font-medium text-ink">المعلومات الأساسية</h3>
               <Button size="sm" onClick={onSave} disabled={saving}>
                 <Save className="h-4 w-4" /> {saving ? "جارٍ الحفظ…" : "حفظ"}
               </Button>
@@ -227,7 +227,7 @@ export default function ProductDetail() {
               <Input label="التصنيف" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} />
             </div>
             <div className="mt-4">
-              <label className="mb-1.5 block text-sm font-bold text-ink">الوصف</label>
+              <label className="mb-1.5 block text-sm font-medium text-ink">الوصف</label>
               <textarea
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -253,7 +253,7 @@ export default function ProductDetail() {
       </div>
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-bold text-white shadow-lg">
+        <div className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-medium text-white shadow-lg">
           {toast}
         </div>
       )}

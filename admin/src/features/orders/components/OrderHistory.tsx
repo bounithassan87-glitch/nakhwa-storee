@@ -58,7 +58,7 @@ export function OrderHistory({
 
   return (
     <section>
-      <h3 className="mb-3 text-xs font-bold text-faint">سجل الطلب</h3>
+      <h3 className="mb-3 text-xs font-medium text-faint">سجل الطلب</h3>
       {error && <p className="mb-2 text-xs text-danger">تعذّر تحميل السجل أو حفظ الملاحظة.</p>}
       {events === null && !error ? (
         <div className="space-y-3">

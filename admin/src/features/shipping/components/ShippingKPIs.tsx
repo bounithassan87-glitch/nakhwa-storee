@@ -26,9 +26,9 @@ export function ShippingKPIs({ counts }: { counts: Record<OrderStatus, number> }
               <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-soft text-brand-dark">
                 <Icon className="h-4 w-4" />
               </span>
-              <span className="text-2xl font-black text-ink">{counts?.[s] ?? 0}</span>
+              <span className="text-2xl font-semibold text-ink">{counts?.[s] ?? 0}</span>
             </div>
-            <p className="mt-2 text-xs font-bold text-muted">{STATUS_META[s].label}</p>
+            <p className="mt-2 text-xs font-medium text-muted">{STATUS_META[s].label}</p>
           </Card>
         );
       })}

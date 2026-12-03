@@ -30,7 +30,7 @@ export function CustomerNotes({ customerId }: { customerId: string }) {
     <Card className="p-5">
       <div className="mb-3 flex items-center gap-2">
         <StickyNote className="h-4 w-4 text-brand" />
-        <h3 className="font-bold text-ink">ملاحظات داخلية</h3>
+        <h3 className="font-medium text-ink">ملاحظات داخلية</h3>
       </div>
       <textarea
         value={value}

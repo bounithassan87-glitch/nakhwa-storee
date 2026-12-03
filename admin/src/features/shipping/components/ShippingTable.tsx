@@ -18,14 +18,14 @@ export function ShippingTable({
         <table className="w-full text-right text-sm">
           <thead>
             <tr className="border-b border-line bg-brand-soft/40 text-muted">
-              <th className="whitespace-nowrap px-4 py-3 font-bold">رقم الطلب</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">الزبون</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">المدينة</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">الحالة</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">شركة الشحن</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">رقم التتبع</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">المجموع</th>
-              <th className="whitespace-nowrap px-4 py-3 font-bold">التاريخ</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">رقم الطلب</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">الزبون</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">المدينة</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">الحالة</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">شركة الشحن</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">رقم التتبع</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">المجموع</th>
+              <th className="whitespace-nowrap px-4 py-3 font-medium">التاريخ</th>
             </tr>
           </thead>
           <tbody>
@@ -35,7 +35,7 @@ export function ShippingTable({
                 onClick={() => onOpen(o)}
                 className="cursor-pointer border-b border-line/70 last:border-0 hover:bg-brand-soft/20"
               >
-                <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">{o.orderNumber}</td>
+                <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">{o.orderNumber}</td>
                 <td className="px-4 py-3">
                   <div className="font-medium text-ink">{o.customer.fullName}</div>
                   <div className="text-xs text-muted" dir="ltr">{o.customer.phone}</div>
@@ -46,7 +46,7 @@ export function ShippingTable({
                 </td>
                 <td className="whitespace-nowrap px-4 py-3">{o.shipment?.company ?? <span className="text-faint">—</span>}</td>
                 <td className="whitespace-nowrap px-4 py-3 text-muted" dir="ltr">{o.shipment?.trackingNumber ?? "—"}</td>
-                <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">{formatMoney(o.totalPrice)}</td>
+                <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">{formatMoney(o.totalPrice)}</td>
                 <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDate(o.createdAt)}</td>
               </tr>
             ))}

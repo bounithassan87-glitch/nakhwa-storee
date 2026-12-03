@@ -25,7 +25,7 @@ export function CustomersCardList({
         <>
           <Avatar name={c.fullName} size={40} />
           <div className="min-w-0 flex-1">
-            <p className="truncate font-bold text-ink">{c.fullName}</p>
+            <p className="truncate font-medium text-ink">{c.fullName}</p>
             <p className="truncate text-xs text-muted" dir="ltr">
               {c.phone}
             </p>
@@ -40,8 +40,8 @@ export function CustomersCardList({
       )}
       getFields={(c) => [
         { label: "المدينة", value: <span className="text-muted">{c.city}</span> },
-        { label: "الطلبات", value: <span className="font-bold text-ink">{c.totalOrders}</span> },
-        { label: "الإيراد", value: <span className="font-bold text-ink">{formatMoney(c.totalRevenue)}</span> },
+        { label: "الطلبات", value: <span className="font-medium text-ink">{c.totalOrders}</span> },
+        { label: "الإيراد", value: <span className="font-medium text-ink">{formatMoney(c.totalRevenue)}</span> },
         { label: "آخر طلب", value: <span className="text-muted">{formatDateOnly(c.lastOrderDate)}</span> },
       ]}
     />

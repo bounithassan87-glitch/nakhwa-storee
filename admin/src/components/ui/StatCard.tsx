@@ -38,7 +38,7 @@ export function StatCard({
   return (
     <Card className="p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-bold text-muted">{label}</p>
+        <p className="text-sm font-medium text-muted">{label}</p>
         <span className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-xl", accents[accent])}>
           <Icon className="h-[18px] w-[18px]" />
         </span>
@@ -46,14 +46,14 @@ export function StatCard({
       {loading ? (
         <div className="mt-3 h-8 w-28 animate-pulse rounded-lg bg-line/70" />
       ) : (
-        <p className="mt-2 text-[1.65rem] font-black leading-tight tracking-tight text-ink">{value}</p>
+        <p className="mt-2 text-[1.65rem] font-semibold leading-tight tracking-tight text-ink">{value}</p>
       )}
       {(hint || (hasDelta && !loading)) && (
         <div className="mt-2 flex items-center gap-2 text-xs">
           {hasDelta && !loading && (
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold",
+                "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium",
                 up ? "bg-success-soft text-success" : "bg-danger-soft text-danger",
               )}
               dir="ltr"

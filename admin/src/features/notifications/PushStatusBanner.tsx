@@ -30,14 +30,14 @@ export function PushStatusBanner() {
       <div className="flex items-start gap-3">
         <Icon className={"mt-0.5 h-5 w-5 shrink-0 " + (warn ? "text-danger" : "text-brand-dark")} />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-ink">{advice.title}</p>
+          <p className="text-sm font-medium text-ink">{advice.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-muted">{advice.body}</p>
 
           {advice.steps && (
             <ol className="mt-2 space-y-1 text-sm text-muted">
               {advice.steps.map((step, i) => (
                 <li key={step} className="flex gap-2">
-                  <span className="font-bold text-brand-dark">{i + 1}.</span>
+                  <span className="font-medium text-brand-dark">{i + 1}.</span>
                   <span>{step}</span>
                 </li>
               ))}
@@ -56,7 +56,7 @@ export function PushStatusBanner() {
           {advice.action && (
             <button
               onClick={requestNotificationPermission}
-              className="mt-3 inline-flex h-9 items-center justify-center rounded-xl bg-brand px-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark active:scale-[.98]"
+              className="mt-3 inline-flex h-9 items-center justify-center rounded-xl bg-brand px-3 text-sm font-medium text-ink transition hover:bg-brand/80 active:scale-[.98]"
             >
               {advice.action}
             </button>

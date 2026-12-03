@@ -45,7 +45,7 @@ export function SettingsForm({
   return (
     <Card className="p-5">
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="font-bold text-ink">{title}</h3>
+        <h3 className="font-medium text-ink">{title}</h3>
         {canEdit && (
           <Button size="sm" onClick={save} disabled={saving}>
             <Save className="h-4 w-4" /> {saving ? "جارٍ الحفظ…" : "حفظ"}
@@ -56,7 +56,7 @@ export function SettingsForm({
         {fields.map((f) =>
           f.type === "select" ? (
             <label key={f.key} className="block">
-              <span className="mb-1.5 block text-sm font-bold text-ink">{f.label}</span>
+              <span className="mb-1.5 block text-sm font-medium text-ink">{f.label}</span>
               <Select
                 value={form[f.key] ?? ""}
                 disabled={!canEdit}

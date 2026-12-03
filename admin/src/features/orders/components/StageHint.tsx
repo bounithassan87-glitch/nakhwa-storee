@@ -12,7 +12,7 @@ export function StageHint({ order }: { order: Order }) {
   const due = follow != null && follow.getTime() <= Date.now();
 
   return (
-    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-bold">
+    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium">
       {attempts > 0 && (
         <span className="inline-flex items-center gap-1 text-warning">
           <PhoneMissed className="h-3 w-3" />

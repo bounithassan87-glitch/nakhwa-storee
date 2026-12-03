@@ -51,7 +51,7 @@ export function CompaniesSection({ canManage, notify }: { canManage: boolean; no
 
   return (
     <Card className="p-5">
-      <h3 className="mb-4 flex items-center gap-2 font-bold text-ink">
+      <h3 className="mb-4 flex items-center gap-2 font-medium text-ink">
         <Truck className="h-4 w-4 text-brand" /> شركات الشحن ({rows.length})
       </h3>
 
@@ -66,7 +66,7 @@ export function CompaniesSection({ canManage, notify }: { canManage: boolean; no
                 const v = e.target.value.trim();
                 if (v && v !== c.name) void run(() => editCompany(c.id, { name: v }), "تم التعديل");
               }}
-              className="min-w-0 flex-1 bg-transparent text-sm font-bold text-ink outline-none"
+              className="min-w-0 flex-1 bg-transparent text-sm font-medium text-ink outline-none"
               aria-label="اسم الشركة"
             />
             <span className="text-xs text-muted" dir="ltr">{c.phone || "—"}</span>
@@ -75,7 +75,7 @@ export function CompaniesSection({ canManage, notify }: { canManage: boolean; no
                 <button
                   onClick={() => run(() => editCompany(c.id, { isActive: !c.isActive }), "")}
                   disabled={busy}
-                  className={`rounded-lg px-2 py-1 text-xs font-bold ${c.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
+                  className={`rounded-lg px-2 py-1 text-xs font-medium ${c.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
                 >
                   {c.isActive ? "مفعّلة" : "معطّلة"}
                 </button>

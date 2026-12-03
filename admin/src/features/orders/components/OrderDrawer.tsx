@@ -74,7 +74,7 @@ export function OrderDrawer({
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <Badge tone={STATUS_META[order.status].tone}>{STATUS_META[order.status].label}</Badge>
-            <span className="text-lg font-black text-brand-dark">{formatMoney(order.totalPrice)}</span>
+            <span className="text-lg font-semibold text-brand-dark">{formatMoney(order.totalPrice)}</span>
           </div>
 
           {/* Call-centre outcomes, first thing on screen while the order is
@@ -88,7 +88,7 @@ export function OrderDrawer({
           )}
 
           <section>
-            <h3 className="mb-1 text-xs font-bold text-faint">الزبون</h3>
+            <h3 className="mb-1 text-xs font-medium text-faint">الزبون</h3>
             <Row label="الاسم" value={order.customer.fullName} />
             <Row label="الهاتف" value={order.customer.phone} ltr />
             <Row label="المدينة" value={order.customer.city} />
@@ -103,7 +103,7 @@ export function OrderDrawer({
               size is not enough to pack the right box. */}
           {order.product && (
             <section>
-              <h3 className="mb-1 text-xs font-bold text-faint">المنتج</h3>
+              <h3 className="mb-1 text-xs font-medium text-faint">المنتج</h3>
               <Row label="الاسم" value={order.product.name} />
               <Row label="المعرّف (slug)" value={order.product.slug} ltr />
               <Row label="سعر الوحدة" value={formatMoney(order.product.unitPrice)} />
@@ -117,7 +117,7 @@ export function OrderDrawer({
               "القطعة 1: —" for each unit is noise. */}
           {order.items.some((it) => it.sizeLabel || it.colorName) && (
             <section>
-              <h3 className="mb-1 text-xs font-bold text-faint">القطع ({order.quantity})</h3>
+              <h3 className="mb-1 text-xs font-medium text-faint">القطع ({order.quantity})</h3>
               {order.items.map((it, i) => (
                 <Row key={i} label={`القطعة ${i + 1}`} value={[it.sizeLabel, it.colorName].filter(Boolean).join(" — ")} />
               ))}
@@ -125,7 +125,7 @@ export function OrderDrawer({
           )}
 
           <section>
-            <h3 className="mb-1 text-xs font-bold text-faint">تفاصيل</h3>
+            <h3 className="mb-1 text-xs font-medium text-faint">تفاصيل</h3>
             <Row label="طريقة الدفع" value={order.paymentMethod === "COD" ? "الدفع عند الاستلام" : order.paymentMethod} />
             <Row label="المصدر" value={order.source} ltr />
             <Row label="التاريخ" value={formatDate(order.createdAt)} />
@@ -135,7 +135,7 @@ export function OrderDrawer({
               PENDING — before that no message has been attempted. */}
           {!AWAITING_CONFIRMATION.includes(order.status) && (
             <section>
-              <h3 className="mb-2 text-xs font-bold text-faint">واتساب التأكيد</h3>
+              <h3 className="mb-2 text-xs font-medium text-faint">واتساب التأكيد</h3>
               <div className="flex items-center justify-between gap-3">
                 <Badge tone={WHATSAPP_META[order.whatsapp?.status ?? "not_configured"]?.tone ?? "neutral"}>
                   {WHATSAPP_META[order.whatsapp?.status ?? "not_configured"]?.label ?? "— غير معروف"}
@@ -143,7 +143,7 @@ export function OrderDrawer({
                 {canResendWhatsApp && onResendWhatsApp && (
                   <button
                     type="button"
-                    className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-ink disabled:opacity-50"
+                    className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink disabled:opacity-50"
                     disabled={whatsappBusy}
                     onClick={() => onResendWhatsApp(order.id)}
                   >
@@ -163,7 +163,7 @@ export function OrderDrawer({
           {/* Space Seller fulfilment. Shown for every order, because an order
               that was never sent is exactly the one an admin needs to see. */}
           <section>
-            <h3 className="mb-2 text-xs font-bold text-faint">Space Seller</h3>
+            <h3 className="mb-2 text-xs font-medium text-faint">Space Seller</h3>
             <div className="flex items-center justify-between gap-3">
               <Badge tone={spacesellerView(order.spaceseller).tone}>
                 {spacesellerView(order.spaceseller).label}
@@ -171,7 +171,7 @@ export function OrderDrawer({
               {spacesellerView(order.spaceseller).retryable && canRetrySpaceSeller && onRetrySpaceSeller && (
                 <button
                   type="button"
-                  className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-ink disabled:opacity-50"
+                  className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink disabled:opacity-50"
                   disabled={spacesellerBusy}
                   onClick={() => onRetrySpaceSeller(order.id, order.spaceseller?.orderId ? "refresh" : "retry")}
                 >
@@ -211,7 +211,7 @@ export function OrderDrawer({
 
           {!AWAITING_CONFIRMATION.includes(order.status) && (
           <section>
-            <h3 className="mb-2 text-xs font-bold text-faint">المرحلة الموالية</h3>
+            <h3 className="mb-2 text-xs font-medium text-faint">المرحلة الموالية</h3>
             <Select
               value={order.status}
               disabled={statusBusy || nextStatuses(order.status).length === 0}

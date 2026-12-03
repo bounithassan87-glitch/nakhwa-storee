@@ -103,17 +103,17 @@ export function ConfirmationPanel({
   return (
     <section className="rounded-2xl border border-line bg-bg/60 p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-black text-ink">نتيجة الاتصال</h3>
+        <h3 className="text-sm font-semibold text-ink">نتيجة الاتصال</h3>
         <div className="flex flex-wrap gap-1.5 text-xs">
           {attempts > 0 && (
-            <span className="rounded-full bg-warning-soft px-2 py-0.5 font-bold text-warning">
+            <span className="rounded-full bg-warning-soft px-2 py-0.5 font-medium text-warning">
               {attempts} {attempts === 1 ? "محاولة" : "محاولات"} بلا جواب
             </span>
           )}
           {order.followUpAt && (
             <span
               className={cn(
-                "rounded-full px-2 py-0.5 font-bold",
+                "rounded-full px-2 py-0.5 font-medium",
                 due ? "bg-danger-soft text-danger" : "bg-gold-soft text-[#8a5a00]",
               )}
             >
@@ -131,7 +131,7 @@ export function ConfirmationPanel({
             disabled={busy}
             onClick={() => setPicked(a.status)}
             className={cn(
-              "flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-bold transition-colors disabled:opacity-50",
+              "flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors disabled:opacity-50",
               a.style,
               picked === a.status && "ring-2 ring-offset-1 ring-current",
             )}
@@ -150,7 +150,7 @@ export function ConfirmationPanel({
             disabled={busy}
             onClick={() => setPicked(a.status)}
             className={cn(
-              "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors disabled:opacity-50",
+              "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-50",
               a.style,
               picked === a.status && "bg-surface ring-1 ring-line",
             )}
@@ -164,7 +164,7 @@ export function ConfirmationPanel({
       {picked && (
         <div className="mt-3 space-y-3 rounded-xl border border-line bg-surface p-3 animate-fade-in">
           <p className="text-sm text-ink">
-            غادي تولي المرحلة: <span className="font-black">{STATUS_META[picked].label}</span>
+            غادي تولي المرحلة: <span className="font-semibold">{STATUS_META[picked].label}</span>
             {picked === "CONFIRMED" && (
               <span className="mt-0.5 block text-xs text-muted">كيتصيفط واتساب التأكيد للزبون أوتوماتيكيا.</span>
             )}
@@ -172,7 +172,7 @@ export function ConfirmationPanel({
 
           {needsDate && (
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-muted" htmlFor="follow-up-at">
+              <label className="mb-1.5 block text-xs font-medium text-muted" htmlFor="follow-up-at">
                 إمتى نعاودو نتاصلو؟
               </label>
               <div className="mb-2 flex flex-wrap gap-1">
@@ -181,7 +181,7 @@ export function ConfirmationPanel({
                     key={p.key}
                     type="button"
                     onClick={() => setWhen(preset(p.key))}
-                    className="rounded-lg border border-line px-2 py-1 text-xs font-bold text-muted hover:border-brand/40 hover:text-ink"
+                    className="rounded-lg border border-line px-2 py-1 text-xs font-medium text-muted hover:border-brand/40 hover:text-ink"
                   >
                     {p.label}
                   </button>

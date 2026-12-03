@@ -271,7 +271,7 @@ export default function Products() {
         title={copy?.title ?? ""}
         description={
           <>
-            {copy?.lead} <span className="font-bold text-ink">{pending?.product.name}</span>{" "}
+            {copy?.lead} <span className="font-medium text-ink">{pending?.product.name}</span>{" "}
             {copy?.tail}
           </>
         }

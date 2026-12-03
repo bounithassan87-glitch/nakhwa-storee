@@ -79,7 +79,7 @@ function Panel({
     <Card className={className}>
       <div className="flex items-start justify-between gap-3 border-b border-line/70 px-5 py-4">
         <div>
-          <h3 className="font-black text-ink">{title}</h3>
+          <h3 className="font-semibold text-ink">{title}</h3>
           {subtitle && <p className="mt-0.5 text-xs text-faint">{subtitle}</p>}
         </div>
         {action}
@@ -93,7 +93,7 @@ function PanelLink({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link
       to={to}
-      className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-brand transition-colors hover:bg-brand-soft"
+      className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
     >
       {children}
       <ArrowLeft className="h-3.5 w-3.5" />
@@ -153,7 +153,7 @@ export default function DashboardHome() {
 
       {error && (
         <Card className="mb-6 flex items-center justify-between gap-3 border-danger/20 bg-danger-soft/50 px-5 py-4 text-sm text-danger">
-          <span className="font-bold">تعذّر تحميل الأرقام: {error}</span>
+          <span className="font-medium">تعذّر تحميل الأرقام: {error}</span>
           <Button variant="secondary" size="sm" onClick={() => void refetch()}>
             إعادة المحاولة
           </Button>
@@ -230,7 +230,7 @@ export default function DashboardHome() {
                   <li key={p.status}>
                     <div className="mb-1 flex items-center justify-between text-sm">
                       <span className="font-medium text-ink">{STATUS_META[p.status].label}</span>
-                      <span className="font-bold text-ink">
+                      <span className="font-medium text-ink">
                         {num(n)}
                         <span className="ms-1 text-xs font-normal text-faint">
                           {Math.round((n / pipelineTotal) * 100)}٪
@@ -273,13 +273,13 @@ export default function DashboardHome() {
                     <Package className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-ink">{o.customer.fullName}</p>
+                    <p className="truncate text-sm font-medium text-ink">{o.customer.fullName}</p>
                     <p className="truncate text-xs text-faint">
                       {o.product?.name ?? "—"} · {o.customer.city} · {formatDate(o.createdAt)}
                     </p>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
-                    <span className="text-sm font-black text-ink">{formatMoney(o.totalPrice)}</span>
+                    <span className="text-sm font-semibold text-ink">{formatMoney(o.totalPrice)}</span>
                     <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
                   </div>
                 </li>

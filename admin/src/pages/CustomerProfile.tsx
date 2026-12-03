@@ -34,7 +34,7 @@ export default function CustomerProfile() {
   const back = (
     <Link
       to="/customers"
-      className="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-muted hover:text-ink"
+      className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-ink"
     >
       <ArrowRight className="h-4 w-4" /> رجوع إلى الزبناء
     </Link>
@@ -95,7 +95,7 @@ export default function CustomerProfile() {
             <Avatar name={customer.fullName} size={64} />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="truncate text-xl font-black text-ink">{customer.fullName}</h2>
+                <h2 className="truncate text-xl font-semibold text-ink">{customer.fullName}</h2>
                 <CustomerTagBadge tag={customer.tag} />
               </div>
               <p className="mt-1 text-sm text-muted" dir="ltr">{customer.phone}</p>
@@ -130,7 +130,7 @@ export default function CustomerProfile() {
         <div className="lg:col-span-2">
           <Card className="overflow-hidden">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <h3 className="font-bold text-ink">سجل الطلبات</h3>
+              <h3 className="font-medium text-ink">سجل الطلبات</h3>
               <span className="text-xs text-muted">
                 أول طلب {formatDateOnly(customer.firstOrderDate)} · آخر طلب{" "}
                 {formatDateOnly(customer.lastOrderDate)}
@@ -143,21 +143,21 @@ export default function CustomerProfile() {
                 <table className="w-full text-right text-sm">
                   <thead>
                     <tr className="border-b border-line bg-brand-soft/40 text-muted">
-                      <th className="whitespace-nowrap px-4 py-3 font-bold">رقم الطلب</th>
-                      <th className="whitespace-nowrap px-4 py-3 font-bold">القطع</th>
-                      <th className="whitespace-nowrap px-4 py-3 font-bold">المجموع</th>
-                      <th className="whitespace-nowrap px-4 py-3 font-bold">الحالة</th>
-                      <th className="whitespace-nowrap px-4 py-3 font-bold">التاريخ</th>
+                      <th className="whitespace-nowrap px-4 py-3 font-medium">رقم الطلب</th>
+                      <th className="whitespace-nowrap px-4 py-3 font-medium">القطع</th>
+                      <th className="whitespace-nowrap px-4 py-3 font-medium">المجموع</th>
+                      <th className="whitespace-nowrap px-4 py-3 font-medium">الحالة</th>
+                      <th className="whitespace-nowrap px-4 py-3 font-medium">التاريخ</th>
                     </tr>
                   </thead>
                   <tbody>
                     {customer.orders.map((o) => (
                       <tr key={o.id} className="border-b border-line/70 last:border-0">
-                        <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">{o.orderNumber}</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">{o.orderNumber}</td>
                         <td className="px-4 py-3 text-muted">
                           {o.items.map((it) => `${it.sizeLabel} — ${it.colorName}`).join("، ")}
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">{formatMoney(o.totalPrice)}</td>
+                        <td className="whitespace-nowrap px-4 py-3 font-medium text-ink">{formatMoney(o.totalPrice)}</td>
                         <td className="px-4 py-3">
                           <Badge tone={STATUS_META[o.status].tone}>{STATUS_META[o.status].label}</Badge>
                         </td>

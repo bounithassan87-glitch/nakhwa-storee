@@ -68,7 +68,7 @@ export function AdminsSection({ notify }: { notify: (m: string) => void }) {
 
   return (
     <Card className="p-5">
-      <h3 className="mb-4 flex items-center gap-2 font-bold text-ink">
+      <h3 className="mb-4 flex items-center gap-2 font-medium text-ink">
         <ShieldCheck className="h-4 w-4 text-brand" /> المديرون ({rows.length})
       </h3>
 
@@ -78,11 +78,11 @@ export function AdminsSection({ notify }: { notify: (m: string) => void }) {
         <table className="table-stack w-full text-right text-sm">
           <thead>
             <tr className="border-b border-line text-muted">
-              <th className="px-3 py-2 font-bold">البريد</th>
-              <th className="px-3 py-2 font-bold">الاسم</th>
-              <th className="px-3 py-2 font-bold">الدور</th>
-              <th className="px-3 py-2 font-bold">آخر دخول</th>
-              <th className="px-3 py-2 font-bold">الحالة</th>
+              <th className="px-3 py-2 font-medium">البريد</th>
+              <th className="px-3 py-2 font-medium">الاسم</th>
+              <th className="px-3 py-2 font-medium">الدور</th>
+              <th className="px-3 py-2 font-medium">آخر دخول</th>
+              <th className="px-3 py-2 font-medium">الحالة</th>
               <th className="px-3 py-2"></th>
             </tr>
           </thead>
@@ -109,7 +109,7 @@ export function AdminsSection({ notify }: { notify: (m: string) => void }) {
                   <button
                     onClick={() => run(() => editAdmin(a.id, { isActive: !a.isActive }), "")}
                     disabled={busy}
-                    className={`rounded-lg px-2 py-1 text-xs font-bold ${a.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
+                    className={`rounded-lg px-2 py-1 text-xs font-medium ${a.isActive ? "bg-success-soft text-success" : "bg-line/60 text-muted"}`}
                   >
                     {a.isActive ? "مفعّل" : "معطّل"}
                   </button>

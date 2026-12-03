@@ -63,14 +63,14 @@ export function CampaignForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="اسم الحملة" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
         <label className="block">
-          <span className="mb-1.5 block text-sm font-bold text-ink">المنصة</span>
+          <span className="mb-1.5 block text-sm font-medium text-ink">المنصة</span>
           <Select value={f.platform} onChange={(e) => setF({ ...f, platform: e.target.value as CampaignPlatform })}>
             {PLATFORM_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </Select>
         </label>
         <Input label="الهدف" value={f.objective} onChange={(e) => setF({ ...f, objective: e.target.value })} />
         <label className="block">
-          <span className="mb-1.5 block text-sm font-bold text-ink">الحالة</span>
+          <span className="mb-1.5 block text-sm font-medium text-ink">الحالة</span>
           <Select value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as CampaignStatus })}>
             {STATUS_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </Select>
@@ -84,7 +84,7 @@ export function CampaignForm({
         <Input label="تاريخ النهاية" type="date" value={f.endDate} onChange={(e) => setF({ ...f, endDate: e.target.value })} />
       </div>
       <label className="block">
-        <span className="mb-1.5 block text-sm font-bold text-ink">ملاحظات</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink">ملاحظات</span>
         <textarea value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} rows={3}
           className="w-full resize-y rounded-xl border border-line bg-bg p-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/20" />
       </label>

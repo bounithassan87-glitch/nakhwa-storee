@@ -64,7 +64,7 @@ function Section({
     <Card>
       <div className="flex items-start justify-between gap-3 border-b border-line/70 px-5 py-4">
         <div>
-          <h3 className="font-black text-ink">{title}</h3>
+          <h3 className="font-semibold text-ink">{title}</h3>
           {subtitle && <p className="mt-0.5 text-xs text-muted">{subtitle}</p>}
         </div>
         {action}
@@ -77,7 +77,7 @@ function Section({
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-bold text-ink">{label}</span>
+      <span className="mb-1.5 block text-sm font-medium text-ink">{label}</span>
       {children}
       {hint && <span className="mt-1 block text-xs text-faint">{hint}</span>}
     </label>
@@ -219,7 +219,7 @@ export default function Pixel() {
       />
 
       {error && (
-        <Card className="mb-6 flex items-center gap-2 border-danger/20 bg-danger-soft/50 px-5 py-4 text-sm font-bold text-danger">
+        <Card className="mb-6 flex items-center gap-2 border-danger/20 bg-danger-soft/50 px-5 py-4 text-sm font-medium text-danger">
           <AlertCircle className="h-4 w-4" /> {error}
         </Card>
       )}
@@ -238,10 +238,10 @@ export default function Pixel() {
           <div className="grid gap-4 md:grid-cols-3">
             <Card className="p-5">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-sm font-bold text-muted">Meta Pixel</p>
+                <p className="text-sm font-medium text-muted">Meta Pixel</p>
                 <Radar className="h-5 w-5 text-brand" />
               </div>
-              <p className="font-black text-ink" dir="ltr">{form.meta.enabled ? data.config.meta.pixelId : "—"}</p>
+              <p className="font-semibold text-ink" dir="ltr">{form.meta.enabled ? data.config.meta.pixelId : "—"}</p>
               <div className="mt-2">
                 <Badge tone={data.config.meta.enabled ? "success" : "neutral"}>
                   {data.config.meta.enabled ? "خدام" : "موقوف"}
@@ -250,10 +250,10 @@ export default function Pixel() {
             </Card>
             <Card className="p-5">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-sm font-bold text-muted">Conversions API (السيرفر)</p>
+                <p className="text-sm font-medium text-muted">Conversions API (السيرفر)</p>
                 <Server className="h-5 w-5 text-brand" />
               </div>
-              <div className="mb-3 flex items-center gap-2 text-sm font-bold">
+              <div className="mb-3 flex items-center gap-2 text-sm font-medium">
                 {data.capi.tokenConfigured ? (
                   <>
                     <CheckCircle2 className="h-4 w-4 text-success" /> <span className="text-success">التوكن مضبوط</span>
@@ -271,10 +271,10 @@ export default function Pixel() {
             </Card>
             <Card className="p-5">
               <div className="mb-3 flex items-center justify-between">
-                <p className="text-sm font-bold text-muted">TikTok Pixel</p>
+                <p className="text-sm font-medium text-muted">TikTok Pixel</p>
                 <Radar className="h-5 w-5 text-faint" />
               </div>
-              <p className="font-black text-ink" dir="ltr">{data.config.tiktok.pixelId || "—"}</p>
+              <p className="font-semibold text-ink" dir="ltr">{data.config.tiktok.pixelId || "—"}</p>
               <div className="mt-2">
                 <Badge tone={data.config.tiktok.enabled ? "success" : "neutral"}>
                   {data.config.tiktok.enabled ? "خدام (من المتصفح)" : "موقوف"}
@@ -320,7 +320,7 @@ export default function Pixel() {
                   />
                 </Field>
                 {form.meta.testEventCode && (
-                  <p className="rounded-xl bg-warning-soft px-3 py-2 text-xs font-bold text-warning">
+                  <p className="rounded-xl bg-warning-soft px-3 py-2 text-xs font-medium text-warning">
                     وضع التجربة مفعّل: أحداث السيرفر كتبان فـ Test events. ما تنساش تمسحو من بعد.
                   </p>
                 )}
@@ -366,9 +366,9 @@ export default function Pixel() {
                 <table className="w-full min-w-[640px] text-right text-sm">
                   <thead>
                     <tr className="border-y border-line bg-bg/70 text-xs text-muted">
-                      <th className="px-5 py-2.5 font-bold">المنتج</th>
-                      <th className="px-3 py-2.5 font-bold">Meta Pixel ID</th>
-                      <th className="px-5 py-2.5 font-bold">TikTok Pixel ID</th>
+                      <th className="px-5 py-2.5 font-medium">المنتج</th>
+                      <th className="px-3 py-2.5 font-medium">Meta Pixel ID</th>
+                      <th className="px-5 py-2.5 font-medium">TikTok Pixel ID</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line/70">
@@ -377,7 +377,7 @@ export default function Pixel() {
                       return (
                         <tr key={p.slug}>
                           <td className="px-5 py-3">
-                            <p className="font-bold text-ink">{p.name}</p>
+                            <p className="font-medium text-ink">{p.name}</p>
                             <p className="text-xs text-faint" dir="ltr">/{p.slug}/</p>
                           </td>
                           <td className="px-3 py-3">
@@ -419,8 +419,8 @@ export default function Pixel() {
                 const rate = all ? Math.round((t.sent / all) * 100) : null;
                 return (
                   <div key={ev.key} className="rounded-xl border border-line bg-bg/50 p-3">
-                    <p className="text-xs font-bold text-muted">{ev.label}</p>
-                    <p className="mt-1 text-xl font-black text-ink">{t.sent.toLocaleString("ar-MA")}</p>
+                    <p className="text-xs font-medium text-muted">{ev.label}</p>
+                    <p className="mt-1 text-xl font-semibold text-ink">{t.sent.toLocaleString("ar-MA")}</p>
                     <p className={cn("mt-0.5 text-xs", t.failed ? "text-danger" : "text-faint")}>
                       {rate == null ? "—" : `${rate}٪ نجاح`}
                       {t.failed ? ` · ${t.failed} فشلو` : ""}
@@ -441,7 +441,7 @@ export default function Pixel() {
       )}
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-bold text-white shadow-lg">
+        <div className="fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-medium text-white shadow-lg">
           {toast}
         </div>
       )}

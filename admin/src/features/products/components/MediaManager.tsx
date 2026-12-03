@@ -51,7 +51,7 @@ export function MediaManager({
 
   return (
     <Card className="p-5">
-      <h3 className="mb-1 font-bold text-ink">الوسائط ({media.length})</h3>
+      <h3 className="mb-1 font-medium text-ink">الوسائط ({media.length})</h3>
       <p className="mb-4 text-xs text-faint">الصورة الرئيسية، معرض الصور، والفيديو. تُضاف عبر الرابط (URL).</p>
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -76,7 +76,7 @@ export function MediaManager({
                 <ImageOff className="h-6 w-6" />
               </span>
               {m.isMain && (
-                <span className="absolute start-1 top-1 flex items-center gap-1 rounded bg-gold/90 px-1.5 py-0.5 text-[10px] font-bold text-sidebar">
+                <span className="absolute start-1 top-1 flex items-center gap-1 rounded bg-gold/90 px-1.5 py-0.5 text-[10px] font-medium text-sidebar">
                   <Star className="h-3 w-3" /> رئيسية
                 </span>
               )}

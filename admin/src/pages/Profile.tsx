@@ -78,7 +78,7 @@ export default function Profile() {
             <Avatar name={user?.name || user?.email || "؟"} size={72} />
           )}
           <div>
-            <p className="font-black text-ink">{user?.name || user?.email}</p>
+            <p className="font-semibold text-ink">{user?.name || user?.email}</p>
             <p className="text-sm text-muted" dir="ltr">{user?.email}</p>
           </div>
           <Badge tone="brand">{roleLabel}</Badge>
@@ -92,7 +92,7 @@ export default function Profile() {
         <div className="space-y-4 lg:col-span-2">
           <Card className="p-5">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-bold text-ink">تعديل البيانات</h3>
+              <h3 className="font-medium text-ink">تعديل البيانات</h3>
               <Button size="sm" onClick={saveProfile} disabled={savingProfile}>
                 <Save className="h-4 w-4" /> {savingProfile ? "جارٍ الحفظ…" : "حفظ"}
               </Button>
@@ -106,7 +106,7 @@ export default function Profile() {
           </Card>
 
           <Card className="p-5">
-            <h3 className="mb-4 flex items-center gap-2 font-bold text-ink">
+            <h3 className="mb-4 flex items-center gap-2 font-medium text-ink">
               <KeyRound className="h-4 w-4 text-brand" /> تغيير كلمة المرور
             </h3>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -122,12 +122,12 @@ export default function Profile() {
           </Card>
 
           <Card className="p-5">
-            <h3 className="mb-3 flex items-center gap-2 font-bold text-ink">
+            <h3 className="mb-3 flex items-center gap-2 font-medium text-ink">
               <Monitor className="h-4 w-4 text-brand" /> الجلسات النشطة
             </h3>
             <div className="flex items-center justify-between rounded-xl border border-line bg-bg px-4 py-3 text-sm">
               <div>
-                <p className="font-bold text-ink">الجلسة الحالية</p>
+                <p className="font-medium text-ink">الجلسة الحالية</p>
                 <p className="text-xs text-muted">هذا المتصفح · جلسة آمنة عبر كوكي</p>
               </div>
               <Badge tone="success">نشطة</Badge>
@@ -140,7 +140,7 @@ export default function Profile() {
       </div>
 
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-bold text-white shadow-lg">
+        <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-sidebar px-4 py-2 text-sm font-medium text-white shadow-lg">
           {toast}
         </div>
       )}

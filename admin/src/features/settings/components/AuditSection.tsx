@@ -56,7 +56,7 @@ export function AuditSection({ notify }: { notify: (m: string) => void }) {
 
   return (
     <Card className="p-5">
-      <h3 className="mb-4 flex items-center gap-2 font-bold text-ink">
+      <h3 className="mb-4 flex items-center gap-2 font-medium text-ink">
         <ScrollText className="h-4 w-4 text-brand" /> سجل النشاط {total ? `(${total})` : ""}
       </h3>
 
@@ -77,12 +77,12 @@ export function AuditSection({ notify }: { notify: (m: string) => void }) {
           <table className="table-stack w-full text-right text-sm">
             <thead>
               <tr className="border-b border-line text-muted">
-                <th className="px-3 py-2 font-bold">التاريخ</th>
-                <th className="px-3 py-2 font-bold">المستخدم</th>
-                <th className="px-3 py-2 font-bold">الإجراء</th>
-                <th className="px-3 py-2 font-bold">النوع</th>
-                <th className="px-3 py-2 font-bold">التفاصيل</th>
-                <th className="px-3 py-2 font-bold">IP</th>
+                <th className="px-3 py-2 font-medium">التاريخ</th>
+                <th className="px-3 py-2 font-medium">المستخدم</th>
+                <th className="px-3 py-2 font-medium">الإجراء</th>
+                <th className="px-3 py-2 font-medium">النوع</th>
+                <th className="px-3 py-2 font-medium">التفاصيل</th>
+                <th className="px-3 py-2 font-medium">IP</th>
               </tr>
             </thead>
             <tbody>

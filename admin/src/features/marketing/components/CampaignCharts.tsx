@@ -15,7 +15,7 @@ const shortDay = (iso: string) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
 function ChartCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="p-5">
-      <h3 className="mb-4 font-bold text-ink">{title}</h3>
+      <h3 className="mb-4 font-medium text-ink">{title}</h3>
       {children}
     </Card>
   );
